@@ -83,9 +83,6 @@
   .nav-links a.active{color:var(--ink)}
   .nav-mail{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--ink-soft); text-transform:uppercase}
   .nav-mail .dot{width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
-  .nav-mail .long{display:none}
-  @media (min-width:1080px){ .nav-mail .long{display:inline} .nav-mail .short{display:none} }
-  .nav-mail .short{display:inline}
   .nav-progress{height:1px; background:transparent; position:relative}
   .nav-progress i{position:absolute; inset:0 auto 0 0; width:0; background:var(--accent); display:block}
   @media (max-width:760px){
@@ -119,12 +116,19 @@
   .link-u{font-size:15px; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); padding-bottom:2px; transition:color .2s, border-color .2s}
   .link-u:hover{color:var(--accent); border-color:var(--accent)}
 
-  .hero-meta{display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:clamp(40px,5vw,64px); border-top:1px solid var(--line)}
-  .hero-meta div{padding:16px 0 18px; border-right:1px solid var(--line); padding-right:16px}
+  .hero-side{display:flex; flex-direction:column; justify-content:space-between; gap:28px}
+  .side-jump{display:none}
+  @media (min-width:1040px){
+    .side-jump{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-top:9px; border-top:1px solid var(--line-strong); font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); transition:color .2s}
+    .side-jump b{color:var(--ink); font-weight:400; letter-spacing:.02em}
+    .side-jump:hover,.side-jump:hover b{color:var(--accent)}
+  }
+  .hero-meta{display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:clamp(36px,4.6vw,58px); border-top:1px solid var(--line)}
+  .hero-meta div{padding:16px 16px 18px 0; border-right:1px solid var(--line)}
   .hero-meta div:last-child{border-right:0}
   .hero-meta dt,.hero-meta .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
   .hero-meta .v{font-size:13.5px; color:var(--ink); letter-spacing:-.01em}
-  @media (max-width:520px){ .hero-meta{grid-template-columns:1fr 1fr} .hero-meta div:nth-child(2){border-right:0} .hero-meta div:nth-child(3){border-top:1px solid var(--line); grid-column:1/-1; padding-right:0} }
+  @media (max-width:520px){ .hero-meta div{padding:13px 10px 15px 0} .hero-meta .v{font-size:12.5px} }
 
   /* run card */
   .run{border:1px solid var(--line-strong); background:var(--dark); color:var(--paper); box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
@@ -329,10 +333,9 @@
   .drawer-body{overflow-y:auto; overscroll-behavior:contain; padding:clamp(26px,4vw,44px) var(--gutter) 40px; flex:1}
   .drawer h2{font-size:clamp(1.8rem,3.6vw,2.9rem); line-height:1.02; letter-spacing:-.04em; font-weight:500; text-wrap:balance; max-width:20ch}
   .dmeta{display:grid; grid-template-columns:1fr 1fr; gap:0; margin:26px 0 0; border-top:1px solid var(--line)}
-  @media (min-width:620px){ .dmeta{grid-template-columns:repeat(3,1fr)} }
-  .dmeta div{padding:12px 12px 13px 0; border-bottom:1px solid var(--line); border-right:1px solid var(--line)}
-  .dmeta div:nth-child(2n){border-right:0}
-  @media (min-width:620px){ .dmeta div:nth-child(2n){border-right:1px solid var(--line)} .dmeta div:nth-child(3n){border-right:0} }
+  .dmeta div{padding:12px 14px 13px 0; border-bottom:1px solid var(--line); border-right:1px solid var(--line)}
+  .dmeta div:nth-child(2n){border-right:0; padding-left:16px}
+  .dmeta div:nth-last-child(-n+2){border-bottom:0}
   .dmeta .k{font-family:var(--mono); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
   .dmeta .v{font-size:12.5px; line-height:1.45; color:var(--ink-soft)}
   .dsec{margin-top:clamp(28px,4vw,40px)}
@@ -360,7 +363,7 @@
     .farrow svg{transform:rotate(90deg); max-height:14px; max-width:14px}
   }
   .dresult{margin-top:clamp(28px,4vw,38px); border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line); padding:24px 0 26px}
-  .dresult p{font-family:var(--serif); font-size:clamp(1.4rem,2.7vw,1.95rem); line-height:1.24; letter-spacing:-.015em; max-width:26ch}
+  .dresult p{font-family:var(--serif); font-size:clamp(1.4rem,2.7vw,1.95rem); line-height:1.24; letter-spacing:-.015em; max-width:32ch}
   .dresult .k{font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:12px}
   .dstack{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
   .dstack span{font-family:var(--mono); font-size:10px; letter-spacing:.02em; border:1px solid var(--line); padding:5px 8px; color:var(--ink-soft)}
@@ -403,8 +406,7 @@
     <a class="nav-cta" href="#contact">Hire</a>
     <a class="nav-mail" href="mailto:soulfulfillable@gmail.com">
       <span class="dot" aria-hidden="true"></span>
-      <span class="short">Open to work</span>
-      <span class="long">Open to work — soulfulfillable@gmail.com</span>
+      <span>Open to work</span>
     </a>
   </div>
   <div class="nav-progress" aria-hidden="true"><i id="bar"></i></div>
@@ -434,14 +436,14 @@
           </a>
           <a class="link-u" href="mailto:soulfulfillable@gmail.com">soulfulfillable@gmail.com</a>
         </div>
-        <dl class="hero-meta">
-          <div><dt>Based</dt><dd class="v" style="margin:0">New York</dd></div>
-          <div><dt>Languages</dt><dd class="v" style="margin:0">English · Korean</dd></div>
-          <div><dt>Working with</dt><dd class="v" style="margin:0">US, EU &amp; SEA teams</dd></div>
-        </dl>
       </div>
 
-      <aside class="run" aria-label="Illustration of a nightly automation run">
+      <div class="hero-side">
+        <a class="side-jump" href="#work">
+          <span>Selected work</span>
+          <b>08 <span aria-hidden="true">↓</span></b>
+        </a>
+        <aside class="run" aria-label="Illustration of a nightly automation run">
         <div class="run-top">
           <span>Scheduler — last run</span>
           <span class="run-live"><i aria-hidden="true"></i>02:00</span>
@@ -456,8 +458,15 @@
           <div class="run-line warn"><span class="t">02:22</span><span class="j">guardrail · EU stock mismatch</span><span class="s">halted</span></div>
         </div>
         <div class="run-note"><span>log written · flagged for review</span><span><b>0</b> drafts sent</span></div>
-      </aside>
+        </aside>
+      </div>
     </div>
+
+    <dl class="hero-meta">
+      <div><dt>Based</dt><dd class="v">New York</dd></div>
+      <div><dt>Languages</dt><dd class="v">English · Korean</dd></div>
+      <div><dt>Working with</dt><dd class="v">US, EU &amp; SEA teams</dd></div>
+    </dl>
   </section>
 
   <!-- TICKER -->
