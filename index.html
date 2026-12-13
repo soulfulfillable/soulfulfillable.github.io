@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hugo Seong — E-commerce Operations &amp; Amazon Systems</title>
+<meta name="description" content="Hugo Seong builds the reporting, listing and marketplace systems that run an e-commerce business without being nursed. Selected work across Amazon, US retail and Shopee/Lazada.">
+<meta name="theme-color" content="#F2F0EA">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hugo Seong — E-commerce Operations &amp; Amazon Systems">
+<meta property="og:description" content="Self-updating reporting, Amazon listing SEO, and marketplace operations automation for consumer brands.">
+<meta property="og:url" content="https://soulfulfillable.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --paper:#F2F0EA;
+    --paper-2:#E9E6DD;
+    --paper-3:#E0DCD1;
+    --ink:#0E0E0C;
+    --ink-soft:#33332E;
+    --muted:#6E6C64;
+    --line:rgba(14,14,12,.15);
+    --line-strong:rgba(14,14,12,.34);
+    --accent:#E23A17;
+    --accent-soft:rgba(226,58,23,.09);
+    --dark:#0B0B0A;
+    --dark-2:#141412;
+    --dark-line:rgba(242,240,234,.16);
+    --dark-muted:rgba(242,240,234,.58);
+    --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --serif:"Instrument Serif","Times New Roman",serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --gutter:clamp(20px,4.2vw,56px);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:17px; line-height:1.5;
+    font-feature-settings:"ss01","cv11"; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent); color:#fff}
+  img,svg{display:block; max-width:100%}
+  a{color:inherit; text-decoration:none}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+  h1,h2,h3,p,ul,ol,figure{margin:0}
+  ul,ol{padding:0; list-style:none}
+  em{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+  /* paper grain */
+  .grain{
+    position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.32;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+
+  .wrap{width:100%; max-width:1360px; margin:0 auto; padding:0 var(--gutter)}
+  .mono{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+  .skip{position:fixed; top:-60px; left:16px; z-index:200; background:var(--ink); color:var(--paper); padding:10px 16px; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em}
+  .skip:focus{top:12px}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed; top:0; left:0; right:0; z-index:50; transition:background .35s, border-color .35s;
+       border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(242,240,234,.86); backdrop-filter:saturate(1.2) blur(14px); -webkit-backdrop-filter:saturate(1.2) blur(14px); border-bottom-color:var(--line)}
+  .nav-inner{max-width:1360px; margin:0 auto; padding:0 var(--gutter); height:62px; display:flex; align-items:center; justify-content:space-between; gap:24px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:500; letter-spacing:-.02em; font-size:15px}
+  .brand-mark{width:22px; height:22px; background:var(--ink); color:var(--paper); display:grid; place-items:center; font-family:var(--mono); font-size:10px; letter-spacing:0; font-weight:500}
+  .brand-txt{white-space:nowrap}
+  .nav-links{display:flex; gap:28px; font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
+  .nav-links a{position:relative; padding:4px 0}
+  .nav-links a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease)}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .nav-links a.active{color:var(--ink)}
+  .nav-mail{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--ink-soft); text-transform:uppercase}
+  .nav-mail .dot{width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .nav-mail .long{display:none}
+  @media (min-width:1080px){ .nav-mail .long{display:inline} .nav-mail .short{display:none} }
+  .nav-mail .short{display:inline}
+  .nav-progress{height:1px; background:transparent; position:relative}
+  .nav-progress i{position:absolute; inset:0 auto 0 0; width:0; background:var(--accent); display:block}
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .nav-inner{height:56px}
+  }
+  .nav-cta{display:none}
+  @media (max-width:760px){ .nav-cta{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; letter-spacing:.1em; border:1px solid var(--line-strong); padding:6px 10px; text-transform:uppercase} .nav-mail{display:none} }
+
+  /* ---------- hero ---------- */
+  main{padding-top:0}
+  .hero{padding:calc(62px + clamp(40px,7vw,94px)) 0 0}
+  .hero-grid{display:grid; grid-template-columns:1fr; gap:clamp(36px,5vw,64px)}
+  @media (min-width:1040px){ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(330px,400px); gap:clamp(40px,5vw,80px); align-items:end} }
+  .kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:14px; margin-bottom:clamp(22px,3vw,34px)}
+  .kicker::before{content:""; width:34px; height:1px; background:var(--accent)}
+  .hero h1{
+    font-size:clamp(3.35rem,10.4vw,8.9rem); line-height:.86; letter-spacing:-.05em; font-weight:500;
+    text-wrap:balance;
+  }
+  .hero h1 em{font-size:1.02em; letter-spacing:-.02em; display:inline-block}
+  .hero h1 .ln{display:block}
+  .hero h1 em{color:var(--accent)}
+  .hero-lead{margin-top:clamp(26px,3.4vw,38px); max-width:47ch; font-size:clamp(1rem,1.35vw,1.2rem); line-height:1.55; color:var(--ink-soft); text-wrap:pretty}
+  .hero-lead strong{font-weight:500; color:var(--ink)}
+  .cta-row{display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:clamp(28px,3.6vw,40px)}
+  .btn{display:inline-flex; align-items:center; gap:12px; background:var(--ink); color:var(--paper); padding:15px 22px; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; transition:background .25s, transform .25s var(--ease)}
+  .btn svg{transition:transform .35s var(--ease)}
+  .btn:hover{background:var(--accent)}
+  .btn:hover svg{transform:translateY(2px)}
+  .link-u{font-size:15px; color:var(--ink-soft); border-bottom:1px solid var(--line-strong); padding-bottom:2px; transition:color .2s, border-color .2s}
+  .link-u:hover{color:var(--accent); border-color:var(--accent)}
+
+  .hero-meta{display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:clamp(40px,5vw,64px); border-top:1px solid var(--line)}
+  .hero-meta div{padding:16px 0 18px; border-right:1px solid var(--line); padding-right:16px}
+  .hero-meta div:last-child{border-right:0}
+  .hero-meta dt,.hero-meta .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
+  .hero-meta .v{font-size:13.5px; color:var(--ink); letter-spacing:-.01em}
+  @media (max-width:520px){ .hero-meta{grid-template-columns:1fr 1fr} .hero-meta div:nth-child(2){border-right:0} .hero-meta div:nth-child(3){border-top:1px solid var(--line); grid-column:1/-1; padding-right:0} }
+
+  /* run card */
+  .run{border:1px solid var(--line-strong); background:var(--dark); color:var(--paper); box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+  .run-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid var(--dark-line); font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dark-muted)}
+  .run-live{display:flex; align-items:center; gap:7px; color:var(--paper)}
+  .run-live i{width:5px; height:5px; border-radius:50%; background:#9BE23A; animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1; box-shadow:0 0 0 0 rgba(155,226,58,.45)} 50%{opacity:.6; box-shadow:0 0 0 4px rgba(155,226,58,0)}}
+  .run-body{padding:6px 0 0; font-family:var(--mono); font-size:10.5px; line-height:1.9; letter-spacing:-.01em}
+  .run-line{display:grid; grid-template-columns:38px 1fr auto; gap:10px; padding:3px 16px; color:var(--dark-muted); white-space:nowrap; overflow:hidden}
+  .run-line .t{color:rgba(242,240,234,.36)}
+  .run-line .j{overflow:hidden; text-overflow:ellipsis}
+  .run-line .s{color:rgba(242,240,234,.5)}
+  .run-line.ok .s{color:#9BE23A}
+  .run-line.warn{background:rgba(226,58,23,.14); color:var(--paper)}
+  .run-line.warn .s{color:#FF7A5C}
+  .run-line .dots{display:none}
+  @media (max-width:420px){ .run-line{font-size:9.5px; grid-template-columns:32px 1fr auto; gap:8px; padding:3px 12px} .run-note{font-size:8.5px} }
+  .run-note{margin:8px 16px 0; padding:12px 0 14px; border-top:1px solid var(--dark-line); font-family:var(--mono); font-size:9.5px; letter-spacing:.04em; color:rgba(242,240,234,.45); display:flex; justify-content:space-between; gap:12px; text-transform:uppercase}
+  .run-note b{color:var(--paper); font-weight:400}
+  .run-bar{height:2px; background:rgba(242,240,234,.1); margin:0 16px; overflow:hidden}
+  .run-bar i{display:block; height:100%; width:100%; background:var(--accent); transform-origin:left; animation:run 2.6s var(--ease) both}
+  @keyframes run{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion:reduce){ .run-bar i,.run-live i{animation:none} }
+
+  /* ---------- ticker ---------- */
+  .ticker{margin-top:clamp(44px,6vw,76px); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; background:var(--paper-2)}
+  .ticker-inner{display:flex; width:max-content; animation:marquee 46s linear infinite}
+  .ticker:hover .ticker-inner{animation-play-state:paused}
+  .ticker ul{display:flex; align-items:center; flex-shrink:0}
+  .ticker li{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); padding:13px 0; display:flex; align-items:center; gap:22px; white-space:nowrap}
+  .ticker li::after{content:""; width:4px; height:4px; background:var(--accent); border-radius:50%; opacity:.55}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){ .ticker-inner{animation:none} }
+
+  /* ---------- metrics ---------- */
+  .metrics{border-bottom:1px solid var(--line)}
+  .metrics-grid{display:grid; grid-template-columns:repeat(2,1fr)}
+  @media (min-width:900px){ .metrics-grid{grid-template-columns:repeat(5,1fr)} }
+  .metric{padding:clamp(24px,3.4vw,40px) 20px clamp(26px,3.4vw,42px) 0; border-bottom:1px solid var(--line); border-right:1px solid var(--line)}
+  .metric:last-child{border-right:0}
+  @media (min-width:900px){ .metric{border-bottom:0; padding-left:24px} .metric:first-child{padding-left:0} }
+  @media (max-width:899px){
+    .metric:nth-child(even){border-right:0; padding-left:20px}
+    .metric:nth-last-child(-n+1){border-bottom:0}
+    .metric:nth-child(5){grid-column:1/-1; border-right:0}
+  }
+  .metric .n{font-size:clamp(2.5rem,4.4vw,3.7rem); line-height:.9; letter-spacing:-.05em; font-weight:400; display:flex; align-items:flex-start; gap:2px}
+  .metric .n sup{font-family:var(--serif); font-style:italic; font-size:.42em; top:.1em; position:relative; color:var(--accent); letter-spacing:0}
+  .metric .l{margin-top:14px; font-family:var(--mono); font-size:9.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); line-height:1.6}
+  .metric .l b{display:block; color:var(--ink-soft); font-weight:400; letter-spacing:.04em}
+
+  /* ---------- section furniture ---------- */
+  section[id]{scroll-margin-top:70px}
+  .sec{padding:clamp(66px,9vw,124px) 0}
+  .sec-head{display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:clamp(34px,4.6vw,58px)}
+  @media (min-width:940px){ .sec-head{grid-template-columns:280px minmax(0,1fr); gap:34px; align-items:start} }
+  .sec-label{font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); display:flex; align-items:baseline; gap:10px; padding-top:8px}
+  .sec-label span{color:var(--accent)}
+  .sec-label::after{content:""; height:1px; flex:1; background:var(--line); margin-left:6px; align-self:center}
+  .sec h2{font-size:clamp(1.9rem,4.1vw,3.35rem); line-height:1.02; letter-spacing:-.04em; font-weight:500; text-wrap:balance; max-width:22ch}
+  .sec h2 em{letter-spacing:-.015em}
+  .sec-sub{margin-top:16px; color:var(--muted); max-width:52ch; font-size:15px; line-height:1.6}
+
+  /* ---------- work list ---------- */
+  .work-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; padding-bottom:14px; border-bottom:1px solid var(--line-strong)}
+  .filters{display:flex; flex-wrap:wrap; gap:6px}
+  .filters button{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:7px 12px; border:1px solid transparent; color:var(--muted); transition:color .2s, border-color .2s, background .2s}
+  .filters button:hover{color:var(--ink)}
+  .filters button[aria-pressed="true"]{color:var(--ink); border-color:var(--line-strong); background:rgba(255,255,255,.34)}
+  .count{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .count b{color:var(--ink); font-weight:500}
+
+  .rows{border-bottom:1px solid var(--line)}
+  .row{display:grid; width:100%; text-align:left; align-items:start; gap:4px 20px;
+       grid-template-columns:32px minmax(0,1fr) 26px; padding:24px 0 25px; border-top:1px solid var(--line);
+       position:relative; isolation:isolate; transition:padding .4s var(--ease); cursor:pointer}
+  .row::before{content:""; position:absolute; inset:0 calc(-1*var(--gutter)); background:var(--paper-2); transform:scaleY(0); transform-origin:center; z-index:-1; transition:transform .45s var(--ease); opacity:0}
+  .row:hover::before{transform:scaleY(1); opacity:1}
+  .row[hidden]{display:none}
+  .row:first-child{border-top:0}
+  .row .num{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--muted); padding-top:7px; transition:color .25s}
+  .row:hover .num{color:var(--accent)}
+  .row .title{display:block; font-size:clamp(1.25rem,2.35vw,1.85rem); line-height:1.16; letter-spacing:-.028em; font-weight:500; text-wrap:balance}
+  .row .sub{display:block; margin-top:8px; color:var(--muted); font-size:14.5px; line-height:1.5; max-width:64ch}
+  .row .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:13px}
+  @media (min-width:820px){
+    .row{grid-template-columns:44px minmax(0,1fr) 190px 30px; padding:30px 0 31px; align-items:center}
+    .row .num{padding-top:0}
+    .row .tags{margin-top:0; justify-content:flex-end}
+    .row .sub{margin-top:7px}
+  }
+  .tag{font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); border:1px solid var(--line); padding:4px 7px; white-space:nowrap}
+  .row .go{display:grid; place-items:center; width:26px; height:26px; border:1px solid var(--line); color:var(--ink-soft); transition:background .25s, color .25s, border-color .25s, transform .35s var(--ease); justify-self:end}
+  .row:hover .go{background:var(--ink); color:var(--paper); border-color:var(--ink); transform:translate(1px,-1px)}
+  .rows-note{display:flex; justify-content:space-between; gap:16px; padding-top:14px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+  /* ---------- services ---------- */
+  .svc{border-top:1px solid var(--line-strong)}
+  .svc-item{display:grid; grid-template-columns:1fr; gap:6px 30px; padding:24px 0; border-bottom:1px solid var(--line); transition:background .3s}
+  @media (min-width:840px){ .svc-item{grid-template-columns:56px 300px minmax(0,1fr); align-items:baseline; padding:30px 0} }
+  .svc-item .sn{font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--accent)}
+  .svc-item h3{font-size:clamp(1.05rem,1.7vw,1.32rem); font-weight:500; letter-spacing:-.022em; line-height:1.25}
+  .svc-item p{color:var(--muted); font-size:14.5px; line-height:1.6; max-width:62ch}
+  .svc-item:hover h3{color:var(--accent)}
+
+  /* ---------- dark band / system ---------- */
+  .band{background:var(--dark); color:var(--paper); position:relative; overflow:hidden}
+  .band .sec-label{color:rgba(242,240,234,.5)}
+  .band .sec-label::after{background:var(--dark-line)}
+  .band .sec h2{max-width:24ch}
+  .band .sec-sub{color:rgba(242,240,234,.56)}
+  .band .sec-sub a{border-bottom:1px solid rgba(242,240,234,.4); padding-bottom:1px}
+  .band .sec-sub a:hover{color:var(--accent); border-color:var(--accent)}
+  .arch{position:relative; border:1px solid var(--dark-line); padding:clamp(10px,2vw,22px); background:
+     radial-gradient(120% 90% at 50% 0%, rgba(242,240,234,.045), transparent 70%)}
+  .arch svg{width:100%; height:auto; display:block; min-height:0}
+  .arch-legend{display:flex; flex-wrap:wrap; gap:10px 28px; padding:14px 4px 2px; font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:rgba(242,240,234,.4)}
+  .arch-legend span{display:flex; align-items:center; gap:7px}
+  .arch-legend i{width:14px; height:1px; background:rgba(242,240,234,.4)}
+  .arch-legend .accent{background:var(--accent)}
+  .arch-mobile{display:none}
+  @media (max-width:900px){
+    .arch > svg{display:none}
+    .arch-legend{display:none}
+    .arch-mobile{display:block; padding:4px 2px}
+    .am-step{padding:18px 0; border-bottom:1px solid var(--dark-line); display:grid; grid-template-columns:22px 1fr; gap:12px}
+    .am-step:last-child{border-bottom:0}
+    .am-step .k{font-family:var(--mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:rgba(242,240,234,.4); padding-top:3px}
+    .am-step h4{margin:0 0 8px; font-size:15px; font-weight:500; letter-spacing:-.01em}
+    .am-step ul{display:flex; flex-direction:column; gap:3px}
+    .am-step li{font-family:var(--mono); font-size:10.5px; color:rgba(242,240,234,.6); line-height:1.7}
+    .am-step li::before{content:"— "; color:var(--accent)}
+  }
+  .guard{display:grid; grid-template-columns:1fr; gap:0; margin-top:clamp(26px,3.6vw,40px); border-top:1px solid var(--dark-line)}
+  @media (min-width:900px){ .guard{grid-template-columns:repeat(4,1fr)} }
+  .guard div{padding:18px 18px 20px 0; border-bottom:1px solid var(--dark-line); display:flex; gap:12px; align-items:flex-start}
+  @media (min-width:900px){ .guard div{border-bottom:0; border-right:1px solid var(--dark-line); padding:20px 22px 8px} .guard div:last-child{border-right:0} }
+  .guard .g{font-family:var(--mono); font-size:9px; color:var(--accent); padding-top:2px}
+  .guard p{font-size:13.5px; line-height:1.5; color:rgba(242,240,234,.72)}
+  .guard p b{color:var(--paper); font-weight:500; display:block; margin-bottom:3px; letter-spacing:-.01em}
+
+  /* ---------- approach ---------- */
+  .approach{border-top:1px solid var(--line)}
+  .ap-grid{display:grid; grid-template-columns:1fr; gap:0}
+  @media (min-width:840px){ .ap-grid{grid-template-columns:repeat(3,1fr)} }
+  .ap{padding:26px 0 30px; border-bottom:1px solid var(--line)}
+  @media (min-width:840px){ .ap{padding:30px 36px 38px 0; border-bottom:0; border-right:1px solid var(--line)} .ap:last-child{border-right:0; padding-right:0} .ap + .ap{padding-left:36px} .ap:first-child{padding-left:0} }
+  .ap .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--muted); display:flex; gap:10px; align-items:center; margin-bottom:20px}
+  .ap .k i{width:5px; height:5px; background:var(--accent)}
+  .ap h3{font-size:clamp(1.15rem,1.9vw,1.5rem); font-weight:500; letter-spacing:-.025em; line-height:1.2; margin-bottom:12px; text-wrap:balance}
+  .ap p{color:var(--muted); font-size:14.5px; line-height:1.62; max-width:38ch}
+
+  /* ---------- stack ---------- */
+  .stack-grid{display:grid; grid-template-columns:1fr; border-top:1px solid var(--line-strong)}
+  @media (min-width:760px){ .stack-grid{grid-template-columns:1fr 1fr} }
+  .stack-col{padding:26px 0 30px; border-bottom:1px solid var(--line)}
+  @media (min-width:760px){ .stack-col{padding:30px 32px 34px 0; border-right:1px solid var(--line)} .stack-col:nth-child(even){border-right:0; padding-right:0; padding-left:32px} }
+  .stack-col h3{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; display:flex; gap:9px; align-items:center}
+  .stack-col h3 span{color:var(--accent)}
+  .stack-col ul{display:flex; flex-wrap:wrap; gap:6px}
+  .stack-col li{font-family:var(--mono); font-size:11px; letter-spacing:.02em; padding:6px 9px; border:1px solid var(--line); color:var(--ink-soft); background:rgba(255,255,255,.28)}
+  .stack-col li:hover{border-color:var(--line-strong); color:var(--ink)}
+  .stack-foot{margin-top:20px; font-size:13px; color:var(--muted); max-width:70ch; line-height:1.6}
+
+  /* ---------- contact ---------- */
+  .contact{border-top:1px solid var(--line-strong); padding:clamp(64px,9vw,118px) 0 clamp(40px,5vw,64px); position:relative}
+  .contact .kicker{margin-bottom:clamp(24px,3.4vw,36px)}
+  .contact h2{font-size:clamp(2.6rem,7.4vw,6.4rem); line-height:.92; letter-spacing:-.05em; font-weight:500; text-wrap:balance; max-width:20ch}
+  .contact h2 em{letter-spacing:-.02em; color:var(--accent)}
+  .contact-grid{display:grid; grid-template-columns:1fr; gap:32px; margin-top:clamp(34px,4.6vw,52px); align-items:end}
+  @media (min-width:900px){ .contact-grid{grid-template-columns:minmax(0,1fr) 320px; gap:60px} }
+  .mailto{display:inline-flex; align-items:baseline; gap:16px; font-size:clamp(1.15rem,2.6vw,1.75rem); letter-spacing:-.03em; border-bottom:1px solid var(--line-strong); padding-bottom:8px; transition:border-color .25s, color .25s}
+  .mailto span.arrow{font-family:var(--mono); font-size:.55em; letter-spacing:0; transition:transform .35s var(--ease)}
+  .mailto:hover{color:var(--accent); border-color:var(--accent)}
+  .mailto:hover span.arrow{transform:translate(3px,-3px)}
+  .contact-meta{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line)}
+  .contact-meta div{display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line)}
+  .contact-meta .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .contact-meta .v{font-size:13px; color:var(--ink-soft); text-align:right}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line); padding:24px 0 30px}
+  .foot{display:flex; flex-wrap:wrap; gap:14px 40px; justify-content:space-between; align-items:flex-start}
+  .foot-brand{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+  .foot-brand b{display:block; color:var(--ink); font-weight:500; letter-spacing:.02em; margin-bottom:4px}
+  .disclaimer{max-width:62ch; font-size:11.5px; line-height:1.6; color:var(--muted)}
+  .foot-right{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:left}
+  @media (min-width:700px){ .foot-right{text-align:right} }
+  .top-link{border-bottom:1px solid var(--line-strong); padding-bottom:1px}
+  .top-link:hover{color:var(--accent); border-color:var(--accent)}
+
+  /* ---------- drawer ---------- */
+  .scrim{position:fixed; inset:0; z-index:80; background:rgba(10,10,9,.34); opacity:0; pointer-events:none; transition:opacity .45s; backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px)}
+  .scrim.on{opacity:1; pointer-events:auto}
+  .drawer{position:fixed; top:0; right:0; bottom:0; z-index:90; width:min(760px,100%); background:var(--paper); border-left:1px solid var(--line-strong); transform:translateX(101%); transition:transform .58s var(--ease); display:flex; flex-direction:column; box-shadow:-30px 0 80px rgba(14,14,12,.12)}
+  .drawer.on{transform:none}
+  .drawer-head{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px var(--gutter); border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(242,240,234,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:2}
+  .drawer-head .idx{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:10px}
+  .drawer-head .idx b{color:var(--accent); font-weight:400}
+  .dclose{width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--line-strong); transition:background .2s, color .2s, border-color .2s}
+  .dclose:hover{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .drawer-body{overflow-y:auto; overscroll-behavior:contain; padding:clamp(26px,4vw,44px) var(--gutter) 40px; flex:1}
+  .drawer h2{font-size:clamp(1.8rem,3.6vw,2.9rem); line-height:1.02; letter-spacing:-.04em; font-weight:500; text-wrap:balance; max-width:20ch}
+  .dmeta{display:grid; grid-template-columns:1fr 1fr; gap:0; margin:26px 0 0; border-top:1px solid var(--line)}
+  @media (min-width:620px){ .dmeta{grid-template-columns:repeat(3,1fr)} }
+  .dmeta div{padding:12px 12px 13px 0; border-bottom:1px solid var(--line); border-right:1px solid var(--line)}
+  .dmeta div:nth-child(2n){border-right:0}
+  @media (min-width:620px){ .dmeta div:nth-child(2n){border-right:1px solid var(--line)} .dmeta div:nth-child(3n){border-right:0} }
+  .dmeta .k{font-family:var(--mono); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
+  .dmeta .v{font-size:12.5px; line-height:1.45; color:var(--ink-soft)}
+  .dsec{margin-top:clamp(28px,4vw,40px)}
+  .dsec .k{font-family:var(--mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:10px; margin-bottom:14px}
+  .dsec .k::after{content:""; flex:1; height:1px; background:var(--line)}
+  .dsec .k span{color:var(--accent)}
+  .dlead{font-size:clamp(1.05rem,1.7vw,1.22rem); line-height:1.55; color:var(--ink-soft); max-width:60ch}
+  .dlead em{font-size:1.05em}
+  .built{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line)}
+  .built li{display:grid; grid-template-columns:24px 1fr; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.55; color:var(--ink-soft)}
+  .built li i{font-family:var(--mono); font-size:9px; color:var(--muted); font-style:normal; padding-top:5px}
+  .built li b{font-weight:500; color:var(--ink)}
+
+  .flow{display:grid; grid-template-columns:1fr; gap:0; border:1px solid var(--line); background:rgba(255,255,255,.34)}
+  @media (min-width:680px){ .flow{grid-template-columns:1fr 28px 1fr 28px 1fr; align-items:stretch} }
+  .fcol{padding:14px 16px 16px}
+  .fcol .fl{font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+  .fcol ul{display:flex; flex-direction:column; gap:6px}
+  .fcol li{font-family:var(--mono); font-size:10.5px; line-height:1.45; color:var(--ink-soft); padding:6px 8px; border:1px solid var(--line); background:var(--paper); position:relative}
+  .fcol.mid li{border-color:rgba(226,58,23,.34); background:rgba(226,58,23,.05)}
+  .farrow{display:grid; place-items:center; color:var(--line-strong)}
+  .farrow svg{width:100%; height:100%; max-height:24px}
+  @media (max-width:679px){
+    .farrow{height:22px; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+    .farrow svg{transform:rotate(90deg); max-height:14px; max-width:14px}
+  }
+  .dresult{margin-top:clamp(28px,4vw,38px); border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line); padding:24px 0 26px}
+  .dresult p{font-family:var(--serif); font-size:clamp(1.4rem,2.7vw,1.95rem); line-height:1.24; letter-spacing:-.015em; max-width:26ch}
+  .dresult .k{font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:12px}
+  .dstack{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+  .dstack span{font-family:var(--mono); font-size:10px; letter-spacing:.02em; border:1px solid var(--line); padding:5px 8px; color:var(--ink-soft)}
+  .dnav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:clamp(30px,4vw,40px)}
+  .dnav button{display:flex; flex-direction:column; gap:6px; text-align:left; border:1px solid var(--line); padding:14px 16px; transition:background .2s, border-color .2s}
+  .dnav button:hover{background:var(--paper-2); border-color:var(--line-strong)}
+  .dnav .k{font-family:var(--mono); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .dnav .t{font-size:13.5px; line-height:1.3; letter-spacing:-.015em}
+  .dnav button.next{text-align:right; align-items:flex-end}
+  .dnav button[disabled]{opacity:.35; pointer-events:none}
+  .drawer-foot{padding:14px var(--gutter); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .drawer-foot a{border-bottom:1px solid var(--line-strong); padding-bottom:1px}
+  .drawer-foot a:hover{color:var(--accent); border-color:var(--accent)}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .8s var(--ease), transform .9s var(--ease)}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none} }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hugo Seong","url":"https://soulfulfillable.github.io/","email":"mailto:soulfulfillable@gmail.com","jobTitle":"E-commerce operations, reporting automation & Amazon listing systems","knowsLanguage":["en","ko"],"description":"Builds self-updating reporting, Amazon listing SEO systems and marketplace operations automation for consumer brands."}
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#work">Skip to selected work</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Hugo Seong, back to top">
+      <span class="brand-mark">HS</span>
+      <span class="brand-txt">Hugo Seong</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#system">System</a>
+      <a href="#stack">Stack</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Hire</a>
+    <a class="nav-mail" href="mailto:soulfulfillable@gmail.com">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="short">Open to work</span>
+      <span class="long">Open to work — soulfulfillable@gmail.com</span>
+    </a>
+  </div>
+  <div class="nav-progress" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">E-commerce operations · Reporting · Amazon SEO</p>
+        <h1>
+          <span class="ln">Operations</span>
+          <span class="ln">that run</span>
+          <span class="ln"><em>themselves.</em></span>
+        </h1>
+        <p class="hero-lead">
+          I run sales operations for consumer-electronics and beauty brands selling on Amazon
+          (US, EU, CA, JP, AU), US retail chains, TikTok Shop and Shopee / Lazada across Southeast Asia.
+          Most of what I do is turn <strong>slow, manual reporting and listing work</strong> into tools
+          that run on their own.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#work">
+            Selected work
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v10M2 7l4 4 4-4" stroke="currentColor" stroke-width="1.3"/></svg>
+          </a>
+          <a class="link-u" href="mailto:soulfulfillable@gmail.com">soulfulfillable@gmail.com</a>
+        </div>
+        <dl class="hero-meta">
+          <div><dt>Based</dt><dd class="v" style="margin:0">New York</dd></div>
+          <div><dt>Languages</dt><dd class="v" style="margin:0">English · Korean</dd></div>
+          <div><dt>Working with</dt><dd class="v" style="margin:0">US, EU &amp; SEA teams</dd></div>
+        </dl>
+      </div>
+
+      <aside class="run" aria-label="Illustration of a nightly automation run">
+        <div class="run-top">
+          <span>Scheduler — last run</span>
+          <span class="run-live"><i aria-hidden="true"></i>02:00</span>
+        </div>
+        <div class="run-bar" aria-hidden="true"><i></i></div>
+        <div class="run-body">
+          <div class="run-line ok"><span class="t">02:00</span><span class="j">collect · seller central</span><span class="s">ok</span></div>
+          <div class="run-line ok"><span class="t">02:07</span><span class="j">collect · shopee 5 markets</span><span class="s">ok</span></div>
+          <div class="run-line ok"><span class="t">02:11</span><span class="j">rebuild · master workbook</span><span class="s">ok</span></div>
+          <div class="run-line ok"><span class="t">02:14</span><span class="j">score · 20 listings vs 95 terms</span><span class="s">ok</span></div>
+          <div class="run-line ok"><span class="t">02:19</span><span class="j">audit · reviews 1–3 star</span><span class="s">3 new</span></div>
+          <div class="run-line warn"><span class="t">02:22</span><span class="j">guardrail · EU stock mismatch</span><span class="s">halted</span></div>
+        </div>
+        <div class="run-note"><span>log written · flagged for review</span><span><b>0</b> drafts sent</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <ul>
+        <li>Python</li><li>pandas</li><li>openpyxl</li><li>Excel COM</li><li>Google Sheets API</li><li>Apps Script</li><li>Gmail API</li><li>Playwright</li><li>Selenium</li><li>Streamlit</li><li>Supabase</li><li>Helium10</li><li>Seller Central</li><li>Vendor Central</li><li>Amazon Ads</li><li>Shopee</li><li>Lazada</li><li>TikTok Shop</li><li>Shopify</li><li>Claude Code</li><li>Codex</li>
+      </ul>
+      <ul>
+        <li>Python</li><li>pandas</li><li>openpyxl</li><li>Excel COM</li><li>Google Sheets API</li><li>Apps Script</li><li>Gmail API</li><li>Playwright</li><li>Selenium</li><li>Streamlit</li><li>Supabase</li><li>Helium10</li><li>Seller Central</li><li>Vendor Central</li><li>Amazon Ads</li><li>Shopee</li><li>Lazada</li><li>TikTok Shop</li><li>Shopify</li><li>Claude Code</li><li>Codex</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- METRICS -->
+  <section class="metrics" aria-label="At a glance">
+    <div class="wrap">
+      <div class="metrics-grid">
+        <div class="metric"><div class="n">80<sup>+</sup></div><div class="l">automations in production<b>reports, feeds, checks</b></div></div>
+        <div class="metric"><div class="n">25</div><div class="l">scheduled jobs<b>nightly &amp; morning</b></div></div>
+        <div class="metric"><div class="n">20<sup>+</sup></div><div class="l">Amazon listings scored<b>two brands, 1 variation family</b></div></div>
+        <div class="metric"><div class="n">5</div><div class="l">SEA markets, one desk<b>SG · MY · PH · TH · VN</b></div></div>
+        <div class="metric"><div class="n">~40</div><div class="l">US retail accounts<b>in a single report</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec wrap" id="work">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span>01</span>Selected work</p>
+      <div>
+        <h2>Eight systems that took a <em>manual step</em> out of the week.</h2>
+        <p class="sec-sub">Each one started as a report, a listing or a routine someone was doing by hand. Open an entry for the context, what was built, and how it runs.</p>
+      </div>
+    </div>
+
+    <div class="work-bar reveal">
+      <div class="filters" role="group" aria-label="Filter work by type">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="reporting" aria-pressed="false">Reporting &amp; data</button>
+        <button type="button" data-filter="amazon" aria-pressed="false">Amazon</button>
+        <button type="button" data-filter="marketplace" aria-pressed="false">Marketplace ops</button>
+        <button type="button" data-filter="tools" aria-pressed="false">Automation &amp; tools</button>
+      </div>
+      <p class="count"><b id="count">08</b> entries</p>
+    </div>
+
+    <div class="rows" id="rows">
+      <button class="row" type="button" data-case="0" data-cat="reporting">
+        <span class="num">01</span>
+        <span class="main">
+          <span class="title">Self-updating sales &amp; inventory reporting</span>
+          <span class="sub">A weekly workbook that rebuilds itself from ERP, 3PL and Amazon exports — same layout, no pasting.</span>
+        </span>
+        <span class="tags"><span class="tag">Reporting</span><span class="tag">Python</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+
+      <button class="row" type="button" data-case="1" data-cat="amazon">
+        <span class="num">02</span>
+        <span class="main">
+          <span class="title">Amazon listing SEO system</span>
+          <span class="sub">Keyword research, competitor scoring and approval — 20+ listings scored word for word before anything publishes.</span>
+        </span>
+        <span class="tags"><span class="tag">Amazon</span><span class="tag">Helium10</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+
+      <button class="row" type="button" data-case="2" data-cat="amazon">
+        <span class="num">03</span>
+        <span class="main">
+          <span class="title">Amazon images &amp; A+ content</span>
+          <span class="sub">Gallery and A+ structure planned from category best-sellers, briefed slot by slot, uploaded without guesswork.</span>
+        </span>
+        <span class="tags"><span class="tag">Amazon</span><span class="tag">Creative ops</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+
+      <button class="row" type="button" data-case="3" data-cat="marketplace">
+        <span class="num">04</span>
+        <span class="main">
+          <span class="title">Multi-country Shopee / Lazada operations</span>
+          <span class="sub">Five Southeast Asian markets, one small team: daily data, order files, campaign switches, voucher checks.</span>
+        </span>
+        <span class="tags"><span class="tag">Marketplace</span><span class="tag">5 markets</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+
+      <button class="row" type="button" data-case="4" data-cat="reporting">
+        <span class="num">05</span>
+        <span class="main">
+          <span class="title">Inventory planning &amp; FBA margin models</span>
+          <span class="sub">Real Amazon fees per ASIN, margin at regular and promo price, and a floor price that still clears a set profit.</span>
+        </span>
+        <span class="tags"><span class="tag">Reporting</span><span class="tag">Pricing</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+
+      <button class="row" type="button" data-case="5" data-cat="tools">
+        <span class="num">06</span>
+        <span class="main">
+          <span class="title">Review monitoring across Amazon &amp; retail sites</span>
+          <span class="sub">Every new review on our products and competitors', with 1–3 star captures going straight to the person who acts on them.</span>
+        </span>
+        <span class="tags"><span class="tag">Automation</span><span class="tag">Supabase</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+
+      <button class="row" type="button" data-case="6" data-cat="tools">
+        <span class="num">07</span>
+        <span class="main">
+          <span class="title">Internal web tools for a sales team</span>
+          <span class="sub">Small internal apps people actually open: an ops board, a work-time view, a daily checklist, a listing studio.</span>
+        </span>
+        <span class="tags"><span class="tag">Tooling</span><span class="tag">Streamlit</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+
+      <button class="row" type="button" data-case="7" data-cat="tools">
+        <span class="num">08</span>
+        <span class="main">
+          <span class="title">Running 80+ automations with AI coding agents</span>
+          <span class="sub">One coordinating session, one owner session per job: how one person keeps several brands running.</span>
+        </span>
+        <span class="tags"><span class="tag">Automation</span><span class="tag">Guardrails</span></span>
+        <span class="go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </button>
+    </div>
+    <div class="rows-note">
+      <span>Open any entry — case detail, pipeline, stack</span>
+      <span>Brand names withheld</span>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec wrap" id="services" style="padding-top:0">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span>02</span>What I take on</p>
+      <div>
+        <h2>Five kinds of work, usually <em>already overdue</em>.</h2>
+        <p class="sec-sub">Fixed scope, delivered as working files plus a short handover. I can start from the report or listing you already use.</p>
+      </div>
+    </div>
+
+    <div class="svc reveal">
+      <div class="svc-item">
+        <span class="sn">S/01</span>
+        <h3>Excel &amp; Google Sheets automation</h3>
+        <p>Reports that rebuild themselves from raw exports: sales by SKU, channel and week, inventory coverage, PO tracking, margin calculators. Clean, readable formatting that stays the same link.</p>
+      </div>
+      <div class="svc-item">
+        <span class="sn">S/02</span>
+        <h3>Amazon listing SEO</h3>
+        <p>Keyword research in Helium10 (Cerebro on your listing and real competitors), then titles, bullets, description and backend keywords rewritten around what customers actually search — and scored against competitors before you publish.</p>
+      </div>
+      <div class="svc-item">
+        <span class="sn">S/03</span>
+        <h3>Amazon images &amp; A+ content</h3>
+        <p>Gallery and A+ layouts planned from best-sellers in your category, image briefs that say what each slot must prove, and AI-assisted backgrounds that keep the real product photo.</p>
+      </div>
+      <div class="svc-item">
+        <span class="sn">S/04</span>
+        <h3>Marketplace operations automation</h3>
+        <p>Scheduled jobs that pull data from Seller Central, Vendor Central, Shopee, TikTok Shop, Shopify and ERPs, then email or post the result — with retries, logs and a status page.</p>
+      </div>
+      <div class="svc-item">
+        <span class="sn">S/05</span>
+        <h3>Dashboards &amp; internal web tools</h3>
+        <p>Small web apps for a team: task boards, review trackers, inventory and sales views. Light enough to open on a laptop in the morning, not another system to maintain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section class="band sec" id="system">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-label"><span>03</span>How it is wired</p>
+        <div>
+          <h2>The same pipeline, <em>eight times over</em>.</h2>
+          <p class="sec-sub">Pull from the source, transform it the same way every time, check it before anyone sees it, then deliver it where the team already looks. The differences are in the middle — the rest is deliberately boring.</p>
+        </div>
+      </div>
+
+      <figure class="arch reveal" aria-labelledby="arch-cap">
+        <svg viewBox="0 0 1180 470" role="img" aria-labelledby="arch-cap" xmlns="http://www.w3.org/2000/svg">
+          <title id="arch-cap">Pipeline: sources feed scheduled collectors, which pass through transformation and verification before deliverables</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="rgba(242,240,234,.4)"/>
+            </marker>
+            <marker id="ah-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#E23A17"/>
+            </marker>
+          </defs>
+
+          <!-- column labels -->
+          <g font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="1.4" fill="rgba(242,240,234,.4)">
+            <text x="8" y="16">SOURCES</text>
+            <text x="248" y="16">COLLECT</text>
+            <text x="470" y="16">TRANSFORM</text>
+            <text x="720" y="16">VERIFY</text>
+            <text x="930" y="16">DELIVER</text>
+          </g>
+
+          <!-- source boxes -->
+          <g font-family="'Inter Tight', sans-serif" font-size="12" fill="#F2F0EA">
+            <g>
+              <rect x="8" y="40" width="196" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+              <text x="20" y="61">Seller Central</text><text x="20" y="76" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">reports · ads · inventory</text>
+            </g>
+            <g>
+              <rect x="8" y="94" width="196" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+              <text x="20" y="115">Vendor Central</text><text x="20" y="130" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">POs · forecasts</text>
+            </g>
+            <g>
+              <rect x="8" y="148" width="196" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+              <text x="20" y="169">Shopee · Lazada</text><text x="20" y="184" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">5 storefronts</text>
+            </g>
+            <g>
+              <rect x="8" y="202" width="196" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+              <text x="20" y="223">TikTok Shop · Shopify</text><text x="20" y="238" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">orders · payouts</text>
+            </g>
+            <g>
+              <rect x="8" y="256" width="196" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+              <text x="20" y="277">ERP · 3PL portals</text><text x="20" y="292" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">sales · stock · inbound</text>
+            </g>
+            <g>
+              <rect x="8" y="310" width="196" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+              <text x="20" y="331">Retail sites · reviews</text><text x="20" y="346" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">~40 accounts</text>
+            </g>
+          </g>
+
+          <!-- connectors sources -> collect -->
+          <g stroke="rgba(242,240,234,.3)" fill="none" stroke-width="1">
+            <path d="M204 63H236" marker-end="url(#ah)"/>
+            <path d="M204 117H236" marker-end="url(#ah)"/>
+            <path d="M204 171H236" marker-end="url(#ah)"/>
+            <path d="M204 225H236" marker-end="url(#ah)"/>
+            <path d="M204 279H236" marker-end="url(#ah)"/>
+            <path d="M204 333H236" marker-end="url(#ah)"/>
+          </g>
+
+          <!-- collect -->
+          <g>
+            <rect x="244" y="40" width="166" height="316" fill="none" stroke="rgba(242,240,234,.12)"/>
+            <text x="258" y="66" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Scheduled pull</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.5)">
+              <text x="258" y="90">02:00 / 06:30</text>
+              <text x="258" y="108">API where offered</text>
+              <text x="258" y="126">Playwright where not</text>
+            </g>
+            <line x1="258" y1="146" x2="396" y2="146" stroke="rgba(242,240,234,.12)"/>
+            <text x="258" y="170" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Catch-up</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.5)">
+              <text x="258" y="194">missed run → retry</text>
+              <text x="258" y="212">machine off → later</text>
+            </g>
+            <line x1="258" y1="232" x2="396" y2="232" stroke="rgba(242,240,234,.12)"/>
+            <text x="258" y="256" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Credentials</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.5)">
+              <text x="258" y="280">approved read-only</text>
+              <text x="258" y="298">never a shared login</text>
+            </g>
+            <line x1="258" y1="318" x2="396" y2="318" stroke="rgba(242,240,234,.12)"/>
+            <text x="258" y="340" font-family="'JetBrains Mono', monospace" font-size="9" fill="#E23A17">RAW FILES → /in</text>
+          </g>
+
+          <g stroke="rgba(242,240,234,.3)" fill="none" stroke-width="1">
+            <path d="M410 198H452" marker-end="url(#ah)"/>
+          </g>
+
+          <!-- transform -->
+          <g>
+            <rect x="458" y="40" width="222" height="316" fill="none" stroke="rgba(242,240,234,.12)"/>
+            <text x="472" y="66" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Python jobs</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.5)">
+              <text x="472" y="90">pandas · openpyxl</text>
+              <text x="472" y="108">Excel COM · Sheets API</text>
+            </g>
+            <line x1="472" y1="128" x2="664" y2="128" stroke="rgba(242,240,234,.12)"/>
+            <text x="472" y="152" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Transform</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.5)">
+              <text x="472" y="176">de-dupe · roll up · YoY</text>
+              <text x="472" y="194">fee &amp; margin models</text>
+              <text x="472" y="212">keyword coverage score</text>
+            </g>
+            <line x1="472" y1="232" x2="664" y2="232" stroke="rgba(242,240,234,.12)"/>
+            <text x="472" y="256" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Built &amp; maintained by</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.5)">
+              <text x="472" y="280">Claude Code / Codex</text>
+              <text x="472" y="298">one owner session per job</text>
+            </g>
+            <line x1="472" y1="318" x2="664" y2="318" stroke="rgba(242,240,234,.12)"/>
+            <text x="472" y="340" font-family="'JetBrains Mono', monospace" font-size="9" fill="#E23A17">PLAIN PYTHON, NO BLACK BOX</text>
+          </g>
+
+          <g stroke="rgba(242,240,234,.3)" fill="none" stroke-width="1">
+            <path d="M680 198H712" marker-end="url(#ah)"/>
+          </g>
+
+          <!-- verify -->
+          <g>
+            <rect x="718" y="40" width="166" height="316" fill="#141412" stroke="rgba(226,58,23,.4)"/>
+            <text x="732" y="66" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Checks</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.55)">
+              <text x="732" y="90">row counts</text>
+              <text x="732" y="108">totals vs source</text>
+              <text x="732" y="126">date coverage</text>
+              <text x="732" y="144">schema match</text>
+            </g>
+            <line x1="732" y1="164" x2="868" y2="164" stroke="rgba(242,240,234,.12)"/>
+            <text x="732" y="188" font-family="'Inter Tight', sans-serif" font-size="13" fill="#E23A17">Stop on doubt</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.55)">
+              <text x="732" y="212">mismatch → halt</text>
+              <text x="732" y="230">partial → email link</text>
+              <text x="732" y="248">never guess a value</text>
+            </g>
+            <line x1="732" y1="268" x2="868" y2="268" stroke="rgba(242,240,234,.12)"/>
+            <text x="732" y="292" font-family="'Inter Tight', sans-serif" font-size="13" fill="#F2F0EA">Log</text>
+            <g font-family="'JetBrains Mono', monospace" font-size="9.5" fill="rgba(242,240,234,.55)">
+              <text x="732" y="316">what it did, when</text>
+              <text x="732" y="334">status page</text>
+            </g>
+          </g>
+
+          <g stroke="rgba(226,58,23,.7)" fill="none" stroke-width="1">
+            <path d="M884 198H916" marker-end="url(#ah-accent)"/>
+          </g>
+
+          <!-- deliver -->
+          <g font-family="'Inter Tight', sans-serif" font-size="12" fill="#F2F0EA">
+            <rect x="922" y="40" width="240" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+            <text x="934" y="61">Workbook / Google Sheet</text><text x="934" y="76" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">same link, same layout</text>
+
+            <rect x="922" y="94" width="240" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+            <text x="934" y="115">Email drafts</text><text x="934" y="130" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">reviewed before sending</text>
+
+            <rect x="922" y="148" width="240" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+            <text x="934" y="169">Ops board · dashboard</text><text x="934" y="184" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">Streamlit · Supabase</text>
+
+            <rect x="922" y="202" width="240" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+            <text x="934" y="223">Alerts</text><text x="934" y="238" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">stock-out · 1–3 star · voucher</text>
+
+            <rect x="922" y="256" width="240" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+            <text x="934" y="277">Listing copy &amp; upload files</text><text x="934" y="292" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">VC · SC · Shopee</text>
+
+            <rect x="922" y="310" width="240" height="46" fill="#141412" stroke="rgba(242,240,234,.14)"/>
+            <text x="934" y="331">Status page</text><text x="934" y="346" font-size="9.5" fill="rgba(242,240,234,.45)" font-family="'JetBrains Mono', monospace">every job, last result</text>
+          </g>
+
+          <!-- bottom labels -->
+          <g font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(242,240,234,.32)">
+            <line x1="8" y1="386" x2="1162" y2="386" stroke="rgba(242,240,234,.14)"/>
+            <text x="8" y="408">ONE COORDINATING SESSION · ONE OWNER SESSION PER JOB · RULES WRITTEN BY HAND</text>
+            <text x="1162" y="408" text-anchor="end">~25 JOBS / NIGHT</text>
+            <text x="8" y="440" fill="rgba(242,240,234,.22)">Illustrative architecture. No client systems, names or values are shown.</text>
+          </g>
+        </svg>
+
+        <div class="arch-mobile">
+          <div class="am-step"><span class="k">01</span><div><h4>Sources</h4><ul><li>Seller Central · Vendor Central</li><li>Shopee · Lazada · TikTok Shop · Shopify</li><li>ERP · 3PL portals · retail sites</li></ul></div></div>
+          <div class="am-step"><span class="k">02</span><div><h4>Collect</h4><ul><li>Scheduled pull, 02:00 / 06:30</li><li>API where offered, Playwright where not</li><li>Catch-up when a run is missed</li></ul></div></div>
+          <div class="am-step"><span class="k">03</span><div><h4>Transform</h4><ul><li>pandas · openpyxl · Sheets API</li><li>De-dupe, roll up, YoY, fee models</li><li>Plain Python, one owner session per job</li></ul></div></div>
+          <div class="am-step"><span class="k">04</span><div><h4>Verify</h4><ul><li>Row counts, totals, date coverage</li><li>Mismatch halts the run</li><li>Every step logged</li></ul></div></div>
+          <div class="am-step"><span class="k">05</span><div><h4>Deliver</h4><ul><li>Workbook or Sheet, same link</li><li>Email drafts, alerts, ops board</li><li>Status page for every job</li></ul></div></div>
+        </div>
+
+        <div class="arch-legend">
+          <span><i class="accent"></i>checks that can stop the run</span>
+          <span><i></i>illustrative — no client data</span>
+        </div>
+      </figure>
+
+      <div class="guard reveal">
+        <div><span class="g">01</span><p><b>Drafts before any email</b>Nothing leaves the account without a person reading it first.</p></div>
+        <div><span class="g">02</span><p><b>Backup before any edit</b>A copy of the file exists before a script touches it.</p></div>
+        <div><span class="g">03</span><p><b>No unapproved logins</b>Read-only access where the platform allows it. Nothing else.</p></div>
+        <div><span class="g">04</span><p><b>Stop when a check fails</b>A missing day is reported as missing, not filled in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="sec wrap" id="approach" style="padding-bottom:clamp(40px,5vw,64px)">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span>04</span>How I work</p>
+      <div>
+        <h2>Your format stays. <em>The copying</em> doesn't.</h2>
+      </div>
+    </div>
+    <div class="ap-grid reveal">
+      <article class="ap">
+        <p class="k"><i aria-hidden="true"></i>Principle 01</p>
+        <h3>Start from what the team already uses</h3>
+        <p>I keep your report layout, your column names and the link people have bookmarked, unless one of them is the thing getting in the way. Adoption is half the job.</p>
+      </article>
+      <article class="ap">
+        <p class="k"><i aria-hidden="true"></i>Principle 02</p>
+        <h3>Log the work, stop on doubt</h3>
+        <p>Every automation records what it did and halts on anything it cannot verify. A missing day or a failed scrape is surfaced to a person — never quietly averaged over.</p>
+      </article>
+      <article class="ap">
+        <p class="k"><i aria-hidden="true"></i>Principle 03</p>
+        <h3>Hand over the files, not a black box</h3>
+        <p>You get the scripts, the schedule and a short how-to, so the system keeps running without me — and can be picked up by anyone else who reads Python.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="sec wrap" id="stack" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span>05</span>Toolkit</p>
+      <div>
+        <h2>Boring tools, <em>used properly</em>.</h2>
+        <p class="sec-sub">The stack is deliberately small. What changes between projects is the source system and the shape of the output.</p>
+      </div>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-col">
+        <h3><span>01</span>Data &amp; reporting</h3>
+        <ul>
+          <li>Python</li><li>pandas</li><li>openpyxl</li><li>Excel formulas &amp; pivot</li><li>Excel COM / VBA</li><li>Google Sheets API</li><li>Apps Script</li><li>Gmail API</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h3><span>02</span>Web &amp; scraping</h3>
+        <ul>
+          <li>Playwright</li><li>Selenium</li><li>Streamlit</li><li>Supabase</li><li>Shopify</li><li>Static sites</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h3><span>03</span>Marketplaces</h3>
+        <ul>
+          <li>Amazon Seller Central</li><li>Vendor Central</li><li>Amazon Advertising</li><li>Helium10 · Cerebro</li><li>Shopee</li><li>Lazada</li><li>TikTok Shop</li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h3><span>04</span>Operations</h3>
+        <ul>
+          <li>Claude Code</li><li>Codex</li><li>Scheduled job runner</li><li>Status pages</li><li>Change logs</li><li>Backups &amp; dry runs</li>
+        </ul>
+      </div>
+    </div>
+    <p class="stack-foot reveal">Working languages: English and Korean. Reports, listings and email drafts are written in the language your team reads.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact wrap" id="contact">
+    <p class="kicker">06 — Contact</p>
+    <h2>Have a report that <em>eats your week?</em></h2>
+    <div class="contact-grid">
+      <div>
+        <a class="mailto" href="mailto:soulfulfillable@gmail.com">
+          soulfulfillable@gmail.com
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <p style="margin-top:18px; color:var(--muted); font-size:14.5px; max-width:44ch; line-height:1.6">
+          Tell me what the report is called, who reads it and where the numbers come from. I'll reply with a scope and a fixed price — usually within a day.
+        </p>
+      </div>
+      <div class="contact-meta">
+        <div><span class="k">Based</span><span class="v">New York, US</span></div>
+        <div><span class="k">Languages</span><span class="v">English · Korean</span></div>
+        <div><span class="k">Engagements</span><span class="v">Fixed scope · retainer</span></div>
+        <div><span class="k">Reply time</span><span class="v">Within one business day</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><b>Hugo Seong</b>E-commerce operations · 2026</div>
+    <p class="disclaimer">Brand and client names are left out of this portfolio. Screenshots, numbers and diagrams are illustrative; no client data is published.</p>
+    <div class="foot-right"><a class="top-link" href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<!-- CASE DRAWER -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <p class="idx"><b id="d-idx">Case 01</b> <span id="d-cat">/ Reporting</span></p>
+    <button class="dclose" id="d-close" type="button" aria-label="Close case study">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="d-body"></div>
+  <div class="drawer-foot">
+    <span>No client names · illustrative figures</span>
+    <a href="mailto:soulfulfillable@gmail.com">Ask about this work ↗</a>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- case data ---------------- */
+  const CASES = [
+    {
+      n:"01", cat:"Reporting & data",
+      title:"Self-updating sales &amp; inventory reporting",
+      meta:[
+        ["Scope","Weekly &amp; monthly workbook, PO report, Amazon sales-with-spend"],
+        ["Systems","ERP · EU 3PL portal · Amazon reports · Google Sheets"],
+        ["Stack","Python, pandas, openpyxl, Excel COM, Sheets API"],
+        ["Output","Master workbook, updated shared Sheet, email draft"]
+      ],
+      context:"A consumer-electronics brand selling through Amazon and about 40 US retail accounts, plus seven EU distributors. Sales, inventory and PO data lived in an ERP, a European 3PL portal and Amazon reports — and was pasted into Excel by hand every week.",
+      built:[
+        ["Scheduled pipeline","Downloads the ERP sales and inventory exports and the EU warehouse inventory, then rebuilds the master workbook: weekly and monthly views by vendor and by SKU, year-over-year, plus an inventory forecast section."],
+        ["Drag-and-drop updater","A desktop tool where you drop a new export and get a rebuilt report and a ready-to-send email back."],
+        ["Amazon “Sales with Spend”","Daily sales and ad spend per ASIN from 2020 to today, with weekly and monthly roll-ups."],
+        ["PO report","Built from raw PO exports with de-duplication and YTD against last year."],
+        ["Sheet sync","New numbers written into the same shared Google Sheet — same link, no re-upload."]
+      ],
+      flow:{
+        sources:["ERP sales export","EU 3PL inventory","Amazon reports"],
+        process:["Scheduled pull","De-dupe &amp; roll up","YoY + forecast"],
+        outputs:["Master workbook","Shared Google Sheet","Email draft"]
+      },
+      result:"Reports that took hours each week now rebuild in minutes — or run overnight, in the layout the team already knew.",
+      stack:["Python","pandas","openpyxl","Excel COM","Google Sheets API","Playwright"]
+    },
+    {
+      n:"02", cat:"Amazon",
+      title:"Amazon listing SEO system",
+      meta:[
+        ["Scope","20+ listings, two brands, one 10-child variation family"],
+        ["Systems","Seller Central · Helium10 Cerebro · comparison sheets"],
+        ["Stack","Helium10, Excel, Python, Streamlit"],
+        ["Output","Scored copy options, SEO score view, approved listing copy"]
+      ],
+      context:"A brand with car-mount, charger and accessory listings on Amazon US, plus a new lifestyle accessory brand launching on Seller Central. Titles and bullets were written by feel; nobody knew which customer searches the copy actually covered.",
+      built:[
+        ["Keyword research","Helium10 Cerebro reverse-ASIN on our listing and on real competitors, trimmed to the ~95 terms that matter."],
+        ["Comparison sheet","Per product: live copy, website copy, two to five rewrites and six competitors side by side — each option scored on the monthly search volume its title, highlights and bullets cover <b>word for word</b>."],
+        ["Bullet drafting","By theme: each bullet covers one topic, with A/B/C versions and live search volume so the final pick is a clear choice."],
+        ["SEO score view","For each product's top 20 search terms: how many we rank on page one for, and how many appear in the listing."],
+        ["Listing Studio","A web page for editing and approving copy, with an index sheet linking every product to its confirmed final version."]
+      ],
+      flow:{
+        sources:["Cerebro reverse-ASIN","Competitor listings","Search volume"],
+        process:["95-term shortlist","Word-for-word scoring","A/B/C bullets"],
+        outputs:["Comparison sheet","SEO score view","Approved copy"]
+      },
+      result:"Every listing approved against a number instead of a feeling — and copy that still reads like the brand, not a keyword list.",
+      stack:["Helium10","Excel","Python","Streamlit","Seller Central"]
+    },
+    {
+      n:"03", cat:"Amazon",
+      title:"Amazon images &amp; A+ content",
+      meta:[
+        ["Scope","Gallery architecture, A+ modules, upload batches"],
+        ["Systems","Vendor Central · Seller Central · category best-sellers"],
+        ["Stack","Competitor audits, slot briefs, AI backgrounds"],
+        ["Output","Image briefs, draft layouts, upload-ready files"]
+      ],
+      context:"Listings had decent product photos and no system behind them: no answer to what each gallery slot was supposed to prove, and A+ modules assembled from whatever was on hand.",
+      built:[
+        ["Category audit","Studied the image stacks and A+ modules of the top sellers in the category, then planned a gallery and A+ structure from that — in the brand's own visual style."],
+        ["Slot briefs","Every image brief states what that slot must prove: fit, install, compatibility, size, what's in the box."],
+        ["Honest AI","Used only for the background or scene behind a real product photo. The product itself is never invented."],
+        ["Upload files","Variation and image upload files prepared for Vendor Central and Seller Central, plus banners and product images for Shopee stores in several countries."]
+      ],
+      flow:{
+        sources:["Top-seller image stacks","A+ modules","Review complaints"],
+        process:["Slot-by-slot brief","Real product, new scene","VC / SC upload batch"],
+        outputs:["Gallery layouts","A+ drafts","Upload-ready files"]
+      },
+      result:"A gallery a designer or VA can execute without a meeting — and upload files that go straight into Vendor and Seller Central.",
+      stack:["Helium10","Vendor Central","Seller Central","Photoshop workflow","AI backgrounds"]
+    },
+    {
+      n:"04", cat:"Marketplace ops",
+      title:"Multi-country Shopee / Lazada operations",
+      meta:[
+        ["Scope","SG · MY · PH · TH · VN, plus Lazada"],
+        ["Systems","Shopee Seller Center · Lazada · 3PLs · Ads"],
+        ["Stack","Python, scheduled jobs, official FX, retry logic"],
+        ["Output","Tracking sheets, order files, campaign switches, voucher checks"]
+      ],
+      context:"Beauty and electronics brands selling on Shopee in Singapore, Malaysia, the Philippines, Thailand and Vietnam, plus Lazada — run by a very small team with no room for a daily manual round.",
+      built:[
+        ["Daily data job","Pulls orders, ads and stock from each store and updates the team's tracking sheets and a market-share view."],
+        ["Order handling","Daily order files grouped by warehouse, with draft emails to each 3PL for review before anything is sent."],
+        ["Campaign calendar","Per country, with timed jobs that switch budgets, banners and vouchers on and off for double-day sales — and retries if the PC was off."],
+        ["Voucher keep-alive","Checks so key vouchers never lapse mid-campaign."],
+        ["Affiliate samples","Creator sample workflow with approval rules on follower count, fulfilment rate and stock left — plus ad top-up requests and settlement maths at official FX rates."]
+      ],
+      flow:{
+        sources:["Shopee ×5 stores","Lazada","Ads &amp; stock feeds"],
+        process:["Daily pull","Warehouse split","Timed campaign jobs"],
+        outputs:["Tracking sheets","3PL email drafts","Campaign &amp; voucher switches"]
+      },
+      result:"A handful of people running five markets' worth of daily operations — with double-day campaigns that fire when nobody is at the desk.",
+      stack:["Python","Shopee Seller Center","Lazada","Scheduled jobs","Google Sheets"]
+    },
+    {
+      n:"05", cat:"Reporting & data",
+      title:"Inventory planning &amp; FBA margin models",
+      meta:[
+        ["Scope","US &amp; EU warehouses, pricing and PO tracking"],
+        ["Systems","Amazon Revenue Calculator · Vendor Central · 3PL inbound"],
+        ["Stack","Excel, Python, fee model per ASIN"],
+        ["Output","Margin calculator, coverage dashboard, stock-out alerts"]
+      ],
+      context:"Pricing decisions were being made on a guess at Amazon's fees, and inventory coverage lived in three different places depending on who you asked.",
+      built:[
+        ["Coverage dashboard","US and EU warehouses: coverage weeks per SKU, inbound, active vendor count, per-vendor monthly sales and EOL / transition status."],
+        ["FBA margin calculator","Referral, fulfilment, storage and inbound fees pulled from Amazon's own Revenue Calculator for each product's real size and weight — then profit and margin at regular price and at a promo discount."],
+        ["Three price views","Tabs for current prices, proposed prices, and the lowest price that still leaves a set profit at 30% off."],
+        ["PO &amp; forecast tracking","Vendor Central POs and forecasts, stock-out alerts for products that must not run out, and weekly inventory summaries."]
+      ],
+      flow:{
+        sources:["Revenue Calculator fees","Vendor Central POs","3PL inbound"],
+        process:["Fee model per ASIN","Margin at regular / promo","Floor-price solve"],
+        outputs:["Margin calculator","Coverage dashboard","Stock-out alerts"]
+      },
+      result:"Price changes decided on real fees instead of a guess — and a floor price that never sells at a loss.",
+      stack:["Excel","Python","Revenue Calculator","Vendor Central"]
+    },
+    {
+      n:"06", cat:"Automation &amp; tools",
+      title:"Review monitoring across Amazon &amp; retail sites",
+      meta:[
+        ["Scope","Own products + competitors, Amazon and US retail"],
+        ["Systems","Amazon · major US retailer review pages"],
+        ["Stack","Python, Playwright, Supabase, email alerts"],
+        ["Output","Daily tracker, critical-review list, audit change log"]
+      ],
+      context:"Reviews were read when someone remembered. Low-star reviews — the ones that change a listing or a product — were found late, if at all.",
+      built:[
+        ["Daily tracker","New reviews per day, star ratings, and a critical list of 1–3 star reviews with category tags and media links."],
+        ["Retail audit","A review audit across major US retailer sites, with a change log against a baseline so movement is visible."],
+        ["Gap detection","When an automated browser can't see everything, it emails deep links to the missing pages instead of silently reporting partial data."],
+        ["Web version","A Supabase-backed app replacing a heavy Google Sheet that had become slow to open."]
+      ],
+      flow:{
+        sources:["Amazon reviews","US retail sites","Competitor ASINs"],
+        process:["Daily crawl","Star + tag classify","Gap detection"],
+        outputs:["Review tracker","Critical list + deep links","Supabase dashboard"]
+      },
+      result:"A partial scrape never looks like a clean bill of health — the gap is emailed, not hidden.",
+      stack:["Python","Playwright","Supabase","Gmail API"]
+    },
+    {
+      n:"07", cat:"Automation &amp; tools",
+      title:"Internal web tools for a sales team",
+      meta:[
+        ["Scope","Four internal tools a small team uses daily"],
+        ["Systems","Streamlit · Supabase · local desktop app"],
+        ["Stack","Python, Streamlit, background saves"],
+        ["Output","Ops board, work-time view, daily checklist, listing studio"]
+      ],
+      context:"The team was tracking tasks, hours and daily reports across chat threads and a spreadsheet nobody trusted. Tools had been tried before and abandoned because they added steps.",
+      built:[
+        ["Operations board","Streamlit app for tasks, notes and memos, with “seen” buttons that respond instantly and save in the background."],
+        ["Work-time view","Where the week's hours went, by channel and type of work."],
+        ["Daily checklist","A local reminder app that checks the sent-mail folder and ticks off daily reports automatically."],
+        ["Listing Studio","A web page for editing and approving Amazon copy with live keyword coverage next to the field."]
+      ],
+      flow:{
+        sources:["Team tasks","Sent-mail folder","Listing copy &amp; keywords"],
+        process:["Instant UI","Background save","Automatic tick-off"],
+        outputs:["Ops board","Work-time view","Listing studio"]
+      },
+      result:"Internal tools that fit the way the team already works — no new process to adopt, no training session.",
+      stack:["Python","Streamlit","Supabase","Gmail API"]
+    },
+    {
+      n:"08", cat:"Automation &amp; tools",
+      title:"Running 80+ automations with AI coding agents",
+      meta:[
+        ["Scope","~25 nightly jobs, 60+ migrated automations"],
+        ["Systems","Claude Code · Codex · scheduler · status page"],
+        ["Stack","Python, one coordinating session, one owner session per job"],
+        ["Output","A maintained codebase, logs, status page, guardrails"]
+      ],
+      context:"One person was responsible for reporting, listings and marketplace operations across several brands. Hiring a team was not the constraint to solve — keeping every job correct and visible was.",
+      built:[
+        ["Agent team","Claude Code and Codex as a development team: one coordinating session, and one owner session per job with its own context."],
+        ["Rules first","I write what to check, when to stop and what never to touch; the agents write and maintain the code against those rules."],
+        ["Scheduler","~25 nightly and morning jobs — data collection, reports, inventory, review checks — with catch-up, logs and a status page."],
+        ["Migration","60+ earlier automations rebuilt by extracting each one's rules from its history and rewriting it as a plain Python job."],
+        ["Guardrails","No automated logins except approved read-only ones, drafts before any email, backups before any file edit."]
+      ],
+      flow:{
+        sources:["Job histories","Rules &amp; runbooks","Source systems"],
+        process:["Coordinator session","Owner session per job","Scheduler + catch-up"],
+        outputs:["25 nightly jobs","Status page","Plain Python codebase"]
+      },
+      result:"Reporting, listings and marketplace operations for several brands, run by one person — with a paper trail for every job.",
+      stack:["Claude Code","Codex","Python","Scheduler","Status pages"]
+    }
+  ];
+
+  const drawer = document.getElementById("drawer");
+  const scrim = document.getElementById("scrim");
+  const body = document.getElementById("d-body");
+  const dIdx = document.getElementById("d-idx");
+  const dCat = document.getElementById("d-cat");
+  const closeBtn = document.getElementById("d-close");
+  const rows = Array.from(document.querySelectorAll(".row"));
+  let lastTrigger = null;
+  let current = 0;
+
+  const arrow = '<svg viewBox="0 0 20 10" width="18" height="9" fill="none" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4" stroke="currentColor" stroke-width="1"/></svg>';
+
+  function render(i){
+    const c = CASES[i];
+    current = i;
+    dIdx.textContent = "Case " + c.n;
+    dCat.textContent = "/ " + c.cat;
+    const meta = c.meta.map(m => '<div><p class="k">'+m[0]+'</p><p class="v">'+m[1]+'</p></div>').join("");
+    const built = c.built.map((b,k) => '<li><i>'+String(k+1).padStart(2,"0")+'</i><p><b>'+b[0]+'</b> — '+b[1]+'</p></li>').join("");
+    const src = c.flow.sources.map(s=>'<li>'+s+'</li>').join("");
+    const proc = c.flow.process.map(s=>'<li>'+s+'</li>').join("");
+    const out = c.flow.outputs.map(s=>'<li>'+s+'</li>').join("");
+    const stack = c.stack.map(s=>'<span>'+s+'</span>').join("");
+    const prev = i > 0 ? CASES[i-1] : null;
+    const next = i < CASES.length-1 ? CASES[i+1] : null;
+
+    body.innerHTML =
+      '<h2 id="d-title">'+c.title+'</h2>' +
+      '<div class="dmeta">'+meta+'</div>' +
+      '<div class="dsec"><p class="k"><span>01</span>Context</p><p class="dlead">'+c.context+'</p></div>' +
+      '<div class="dsec"><p class="k"><span>02</span>What I built</p><ul class="built">'+built+'</ul></div>' +
+      '<div class="dsec"><p class="k"><span>03</span>How it runs</p><div class="flow">' +
+        '<div class="fcol"><p class="fl">Inputs</p><ul>'+src+'</ul></div>' +
+        '<div class="farrow" aria-hidden="true">'+arrow+'</div>' +
+        '<div class="fcol mid"><p class="fl">Process</p><ul>'+proc+'</ul></div>' +
+        '<div class="farrow" aria-hidden="true">'+arrow+'</div>' +
+        '<div class="fcol"><p class="fl">Delivered</p><ul>'+out+'</ul></div>' +
+      '</div></div>' +
+      '<div class="dresult"><p class="k">Result</p><p>'+c.result+'</p></div>' +
+      '<div class="dsec"><p class="k"><span>04</span>Stack</p><div class="dstack">'+stack+'</div></div>' +
+      '<nav class="dnav" aria-label="Other case studies">' +
+        (prev ? '<button type="button" data-go="'+(i-1)+'"><span class="k">← Previous · '+prev.n+'</span><span class="t">'+prev.title+'</span></button>' : '<button type="button" disabled><span class="k">← Previous</span><span class="t">Start of work</span></button>') +
+        (next ? '<button type="button" class="next" data-go="'+(i+1)+'"><span class="k">Next · '+next.n+' →</span><span class="t">'+next.title+'</span></button>' : '<button type="button" class="next" disabled><span class="k">Next →</span><span class="t">End of work</span></button>') +
+      '</nav>';
+
+    body.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+      render(parseInt(b.dataset.go,10));
+      body.scrollTop = 0;
+    }));
+  }
+
+  function openCase(i, trigger){
+    if (trigger) lastTrigger = trigger;
+    render(i);
+    scrim.hidden = false;
+    requestAnimationFrame(() => { scrim.classList.add("on"); });
+    drawer.classList.add("on");
+    drawer.removeAttribute("inert");
+    drawer.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus({preventScroll:true});
+  }
+
+  function closeCase(){
+    drawer.classList.remove("on");
+    drawer.setAttribute("aria-hidden","true");
+    drawer.setAttribute("inert","");
+    scrim.classList.remove("on");
+    document.body.style.overflow = "";
+    setTimeout(() => { if(!drawer.classList.contains("on")) scrim.hidden = true; }, 460);
+    if (lastTrigger) lastTrigger.focus({preventScroll:true});
+  }
+
+  rows.forEach(row => row.addEventListener("click", () => openCase(parseInt(row.dataset.case,10), row)));
+  closeBtn.addEventListener("click", closeCase);
+  scrim.addEventListener("click", closeCase);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && drawer.classList.contains("on")) closeCase();
+    if (e.key === "Tab" && drawer.classList.contains("on")) {
+      const f = drawer.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      const first = f[0], last = f[f.length-1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------------- filters ---------------- */
+  const filterBtns = Array.from(document.querySelectorAll(".filters button"));
+  const countEl = document.getElementById("count");
+  filterBtns.forEach(btn => btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    const f = btn.dataset.filter;
+    let shown = 0;
+    rows.forEach(r => {
+      const match = f === "all" || r.dataset.cat === f;
+      r.hidden = !match;
+      if (match) shown++;
+    });
+    countEl.textContent = String(shown).padStart(2,"0");
+  }));
+
+  /* ---------------- reveal ---------------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {rootMargin:"0px 0px -8% 0px", threshold:0.06});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* ---------------- nav state + progress ---------------- */
+  const nav = document.getElementById("nav");
+  const bar = document.getElementById("bar");
+  function onScroll(){
+    nav.classList.toggle("scrolled", window.scrollY > 24);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = Math.min(100, (window.scrollY / Math.max(h,1)) * 100) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  const sections = ["work","services","system","stack"].map(id => document.getElementById(id)).filter(Boolean);
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+  const so = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+      }
+    });
+  }, {rootMargin:"-45% 0px -50% 0px"});
+  sections.forEach(s => so.observe(s));
+
+  /* ---------------- deep link ---------------- */
+  if (/^#case-\d+$/.test(location.hash)) {
+    const i = parseInt(location.hash.split("-")[1],10) - 1;
+    if (i >= 0 && i < CASES.length) openCase(i, null);
+  }
+})();
+</script>
+</body>
+</html>
