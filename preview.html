@@ -19,7 +19,14 @@
   const f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
-  if (hash) f.src = 'index.html#' + hash;
+  f.addEventListener('load', () => {
+    if (!hash) return;
+    try {
+      const d = f.contentDocument, w = f.contentWindow;
+      const el = d.getElementById(hash);
+      if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 60);
+    } catch (e) {}
+  });
   document.getElementById('cap').textContent = w + ' × ' + h + (hash ? ' · #' + hash : ' · top');
 </script>
 </body>
