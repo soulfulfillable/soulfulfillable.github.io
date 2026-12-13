@@ -102,7 +102,7 @@
 
   /* ---------- hero ---------- */
   main{padding-top:0}
-  .hero{padding:calc(62px + clamp(40px,7vw,94px)) 0 0}
+  .hero{padding-top:calc(62px + clamp(40px,7vw,94px)); padding-bottom:0}
   .hero-grid{display:grid; grid-template-columns:1fr; gap:clamp(36px,5vw,64px)}
   @media (min-width:1040px){ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(330px,400px); gap:clamp(40px,5vw,80px); align-items:stretch} }
   .kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:14px; margin-bottom:clamp(22px,3vw,34px)}
@@ -192,7 +192,7 @@
 
   /* ---------- section furniture ---------- */
   section[id]{scroll-margin-top:70px}
-  .sec{padding:clamp(66px,9vw,124px) 0}
+  .sec{padding-top:clamp(66px,9vw,124px); padding-bottom:clamp(66px,9vw,124px)}
   .sec-head{display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:clamp(34px,4.6vw,58px)}
   @media (min-width:940px){ .sec-head{grid-template-columns:280px minmax(0,1fr); gap:34px; align-items:start} }
   .sec-label{font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); display:flex; align-items:baseline; gap:10px; padding-top:8px}
@@ -311,7 +311,7 @@
   .stack-foot{margin-top:20px; font-size:13px; color:var(--muted); max-width:70ch; line-height:1.6}
 
   /* ---------- contact ---------- */
-  .contact{border-top:1px solid var(--line-strong); padding:clamp(64px,9vw,118px) 0 clamp(40px,5vw,64px); position:relative}
+  .contact{border-top:1px solid var(--line-strong); padding-top:clamp(64px,9vw,118px); padding-bottom:clamp(40px,5vw,64px); position:relative}
   .contact .kicker{margin-bottom:clamp(24px,3.4vw,36px)}
   .contact h2{font-size:clamp(2.6rem,7.4vw,6.4rem); line-height:.92; letter-spacing:-.05em; font-weight:500; text-wrap:balance; max-width:20ch}
   .contact h2 em{letter-spacing:-.02em; color:var(--accent)}
