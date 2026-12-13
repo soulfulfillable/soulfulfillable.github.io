@@ -13,6 +13,7 @@ about 200 lines of vanilla JavaScript.
 |---|---|
 | `index.html` | The whole site: styles, markup, case data, interactions |
 | `favicon.svg` | The tab icon |
+| `assets/og.png` | Social preview card (1200×630) used by link previews |
 
 Inside `index.html`:
 
