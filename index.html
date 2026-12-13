@@ -1250,6 +1250,7 @@
     drawer.removeAttribute("inert");
     drawer.setAttribute("aria-hidden","false");
     document.body.style.overflow = "hidden";
+    if (history.replaceState) history.replaceState(null, "", "#case-" + CASES[i].n);
     closeBtn.focus({preventScroll:true});
   }
 
@@ -1257,6 +1258,7 @@
     drawer.classList.remove("on");
     drawer.setAttribute("aria-hidden","true");
     drawer.setAttribute("inert","");
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     scrim.classList.remove("on");
     document.body.style.overflow = "";
     setTimeout(() => { if(!drawer.classList.contains("on")) scrim.hidden = true; }, 460);
