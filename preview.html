@@ -19,6 +19,7 @@
   const f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
+  f.src = 'index.html?v=' + Date.now() + (hash ? '#' + hash : '');
   f.addEventListener('load', () => {
     if (!hash) return;
     try {
