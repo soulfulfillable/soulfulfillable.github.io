@@ -191,7 +191,7 @@
   .sec-label::after{content:""; height:1px; flex:1; background:var(--line); margin-left:6px; align-self:center}
   .sec h2{font-size:clamp(1.9rem,4.1vw,3.35rem); line-height:1.02; letter-spacing:-.04em; font-weight:500; text-wrap:balance; max-width:22ch}
   .sec h2 em{letter-spacing:-.015em; color:var(--accent)}
-  .sec-sub{margin-top:16px; color:var(--muted); max-width:60ch; font-size:15px; line-height:1.6}
+  .sec-sub{margin-top:16px; color:var(--muted); max-width:34rem; font-size:15px; line-height:1.6}
 
   /* ---------- work list ---------- */
   .work-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; padding-bottom:14px; border-bottom:1px solid var(--line-strong)}
@@ -219,8 +219,10 @@
   .row .sub{display:block; margin-top:8px; color:var(--muted); font-size:14.5px; line-height:1.5; max-width:64ch}
   .row .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:13px}
   @media (min-width:820px){
-    .row{grid-template-columns:44px minmax(0,1fr) 190px 30px; padding:30px 0 31px; align-items:center; gap:4px 20px}
-    .row .num{padding-top:0}
+    .row{grid-template-columns:44px minmax(0,1fr) 190px 30px; padding:28px 0 30px; align-items:start; gap:4px 20px}
+    .row .num{padding-top:7px}
+    .row .tags{align-self:center}
+    .row .go{align-self:center}
     .row .main{padding-right:0}
     .row .tags{grid-column:auto; margin-top:0; justify-content:flex-end}
     .row .go{position:static}
