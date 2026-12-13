@@ -103,7 +103,7 @@
   .kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:14px; margin-bottom:clamp(22px,3vw,34px)}
   .kicker::before{content:""; width:34px; height:1px; background:var(--accent)}
   .hero h1{
-    font-size:clamp(3.35rem,10.4vw,8.9rem); line-height:.86; letter-spacing:-.05em; font-weight:500;
+    font-size:clamp(3.2rem,9vw,8.6rem); line-height:.88; letter-spacing:-.05em; font-weight:500;
     text-wrap:balance;
   }
   .hero h1 em{font-size:1.02em; letter-spacing:-.02em; display:inline-block}
@@ -185,7 +185,7 @@
   .sec-label span{color:var(--accent)}
   .sec-label::after{content:""; height:1px; flex:1; background:var(--line); margin-left:6px; align-self:center}
   .sec h2{font-size:clamp(1.9rem,4.1vw,3.35rem); line-height:1.02; letter-spacing:-.04em; font-weight:500; text-wrap:balance; max-width:22ch}
-  .sec h2 em{letter-spacing:-.015em}
+  .sec h2 em{letter-spacing:-.015em; color:var(--accent)}
   .sec-sub{margin-top:16px; color:var(--muted); max-width:52ch; font-size:15px; line-height:1.6}
 
   /* ---------- work list ---------- */
@@ -246,7 +246,7 @@
   .arch-legend i{width:14px; height:1px; background:rgba(242,240,234,.4)}
   .arch-legend .accent{background:var(--accent)}
   .arch-mobile{display:none}
-  @media (max-width:900px){
+  @media (max-width:1040px){
     .arch > svg{display:none}
     .arch-legend{display:none}
     .arch-mobile{display:block; padding:4px 2px}
