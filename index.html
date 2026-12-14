@@ -115,6 +115,7 @@
   .hero h1 em{font-size:1.04em; letter-spacing:-.02em; display:inline-block}
   .hero h1 .ln{display:block}
   .hero h1 em{color:var(--accent)}
+  @media (max-width:400px){ .hero h1{font-size:clamp(1.8rem,8.4vw,2.05rem)} }
   .hero-lead{margin-top:clamp(22px,2.8vw,32px); max-width:50ch; font-size:clamp(.98rem,1.25vw,1.12rem); line-height:1.55; color:var(--ink-soft); text-wrap:pretty}
   .hero-lead strong{font-weight:500; color:var(--ink)}
   .lead-stat{display:block; margin-top:12px; padding-left:11px; border-left:2px solid var(--accent); font-family:var(--mono); font-size:10px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-soft); line-height:1.6}
@@ -151,6 +152,16 @@
   .impact-foot{display:flex; flex-wrap:wrap; gap:3px 8px; padding:11px 16px; border-top:1px solid var(--dark-line); font-family:var(--mono); font-size:8.5px; letter-spacing:.07em; text-transform:uppercase; color:rgba(242,240,234,.42)}
   .impact-foot b{color:var(--paper); font-weight:400}
   @media (max-width:420px){ .ipair{font-size:12px} .irow{padding:12px 13px} }
+  /* full-width panel between phone and the two-column hero: three columns, values stacked */
+  @media (min-width:760px) and (max-width:1039px){
+    .impact-rows{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0}
+    .irow{padding:14px 16px; border-bottom:0; border-right:1px solid var(--dark-line)}
+    .irow:last-child{border-right:0}
+    .ipair{grid-template-columns:minmax(0,1fr); gap:2px}
+    .iar{display:none}
+    .ia::before{content:"→ "; font-family:var(--mono); font-weight:400; color:rgba(242,240,234,.35)}
+    .ia small{display:inline; margin-top:0}
+  }
 
   /* ---------- pillars ---------- */
   .pillars{padding-top:clamp(30px,3.6vw,44px)}
