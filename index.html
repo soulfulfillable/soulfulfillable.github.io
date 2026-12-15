@@ -268,6 +268,46 @@
   .row:hover .go{background:var(--ink); color:var(--paper); border-color:var(--ink); transform:translate(1px,-1px)}
   .rows-note{display:flex; justify-content:space-between; gap:16px; padding-top:14px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 
+  /* ---------- before / after ---------- */
+  .ba-grid{display:grid; grid-template-columns:1fr; gap:clamp(34px,4.4vw,52px)}
+  @media (min-width:1040px){
+    .ba-grid{grid-template-columns:1fr 1fr; gap:0; align-items:stretch}
+    .ba{padding-right:clamp(26px,3.2vw,46px)}
+    .ba + .ba{border-left:1px solid var(--line); padding-left:clamp(26px,3.2vw,46px); padding-right:0}
+  }
+  .ba{display:flex; flex-direction:column; border-top:1px solid var(--line-strong); padding-top:20px}
+  .ba-k{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:flex; gap:9px; align-items:baseline}
+  .ba-k span{color:var(--accent)}
+  .ba h3{margin-top:14px; font-size:clamp(1.24rem,2.1vw,1.6rem); line-height:1.16; letter-spacing:-.03em; font-weight:500; text-wrap:balance; max-width:26ch}
+  .ba-meta{margin-top:11px; font-family:var(--mono); font-size:9px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); line-height:1.7}
+  .ba-table{margin-top:20px; border-top:1px solid var(--line)}
+  .ba-row{display:grid; grid-template-columns:1fr; gap:9px; padding:12px 0 13px; border-bottom:1px solid var(--line)}
+  @media (min-width:600px){ .ba-row{grid-template-columns:1fr 1fr; gap:3px 20px} }
+  .ba-area{font-family:var(--mono); font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); margin-bottom:4px; display:flex; align-items:center; gap:7px}
+  @media (min-width:600px){ .ba-area{grid-column:1/-1} }
+  .ba-area::before{content:""; width:4px; height:4px; background:var(--accent); flex:none}
+  .ba-cell{display:flex; flex-direction:column; gap:4px; font-size:13px; line-height:1.48}
+  .ba-cell i{font-style:normal; font-family:var(--mono); font-size:8px; letter-spacing:.14em; text-transform:uppercase}
+  .ba-before{color:var(--muted)}
+  .ba-before i{color:rgba(14,14,12,.32)}
+  .ba-after{color:var(--ink-soft)}
+  .ba-after i{color:var(--accent)}
+  .ba-quote{margin-top:20px; font-family:var(--serif); font-style:italic; font-size:clamp(1.15rem,1.8vw,1.4rem); line-height:1.3; letter-spacing:-.01em; color:var(--ink); max-width:30ch}
+  .ba-stats{display:grid; grid-template-columns:1fr; gap:0; margin-top:auto; padding-top:22px; border-top:1px solid var(--line-strong)}
+  @media (min-width:560px){ .ba-stats{grid-template-columns:repeat(3,1fr)} }
+  .ba-stat{padding:13px 0 14px; border-bottom:1px solid var(--line)}
+  @media (max-width:559px){ .ba-stat:last-child{border-bottom:0} }
+  @media (min-width:560px){
+    .ba-stat{border-bottom:0; border-right:1px solid var(--line); padding:13px 14px 14px 0}
+    .ba-stat + .ba-stat{padding-left:14px}
+    .ba-stat:last-child{border-right:0; padding-right:0}
+  }
+  .ba-stat b{display:block; font-size:clamp(1.5rem,2.6vw,1.95rem); line-height:1; letter-spacing:-.045em; font-weight:400; color:var(--ink)}
+  .ba-stat span{display:block; margin-top:7px; font-family:var(--mono); font-size:8.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); line-height:1.6}
+  .ba-note{margin-top:14px; font-size:11.5px; line-height:1.6; color:var(--muted); max-width:54ch}
+  .dsec .ba-table{border-top:0; margin-top:0}
+  .dsec .ba-row:first-child{padding-top:2px}
+
   /* ---------- services ---------- */
   .svc{border-top:1px solid var(--line-strong)}
   .svc-item{display:grid; grid-template-columns:1fr; gap:6px 30px; padding:24px 0; border-bottom:1px solid var(--line); transition:background .3s}
@@ -442,6 +482,7 @@
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#work">Work</a>
+      <a href="#proof">Before / after</a>
       <a href="#services">Services</a>
       <a href="#system">System</a>
       <a href="#stack">Stack</a>
@@ -690,10 +731,133 @@
     </div>
   </section>
 
+  <!-- BEFORE / AFTER -->
+  <section class="sec wrap" id="proof">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span>02</span>Before / after</p>
+      <div>
+        <h2>Two engagements, <em>before</em> and after.</h2>
+        <p class="sec-sub">Left of each line is the state I walked into; right of it is the state I left behind. Client and brand names withheld — every figure below is one we measured inside the workflow itself.</p>
+      </div>
+    </div>
+
+    <div class="ba-grid">
+
+      <!-- A · AMAZON -->
+      <article class="ba reveal">
+        <p class="ba-k"><span>A</span>Amazon listing SEO · A+ content · catalog cleanup</p>
+        <h3>Ten child ASINs with no parent, and copy nobody could score.</h3>
+        <p class="ba-meta">Car mounts, chargers &amp; accessories · Amazon US · Seller &amp; Vendor Central · two brands</p>
+
+        <div class="ba-table">
+          <div class="ba-row">
+            <span class="ba-area">Variation family</span>
+            <span class="ba-cell ba-before"><i>before</i>Ten child ASINs sitting as loose standalone listings. No parent, so reviews, rank and traffic split ten ways.</span>
+            <span class="ba-cell ba-after"><i>after</i>One parent with ten children: one review pool, one rank target, and the size or model in every child title.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Title</span>
+            <span class="ba-cell ba-before"><i>before</i>Written by feel — brand first, features in whatever order, some already past the character limit.</span>
+            <span class="ba-cell ba-after"><i>after</i>Primary search term inside the first 80 characters; each title scored on the monthly search volume its words actually cover.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Bullets</span>
+            <span class="ba-cell ba-before"><i>before</i>Five feature paragraphs in no particular order, the same phrase repeated, the benefit buried on the third line.</span>
+            <span class="ba-cell ba-after"><i>after</i>One theme per bullet, with A/B/C variants and the live search volume behind each — the pick is a number, not an opinion.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Main image</span>
+            <span class="ba-cell ba-before"><i>before</i>Product on white, cropped differently on each child, no sense of scale and nothing showing what is in the box.</span>
+            <span class="ba-cell ba-after"><i>after</i>Same frame across the family; slots two to four prove fit, installation and contents before the shopper scrolls.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">A+ content</span>
+            <span class="ba-cell ba-before"><i>before</i>Three generic brand modules copied over from an unrelated product line.</span>
+            <span class="ba-cell ba-after"><i>after</i>Six-module layout planned from the category's best sellers: fit, install, compatibility, comparison table, brand, FAQ.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Backend keywords</span>
+            <span class="ba-cell ba-before"><i>before</i>Title text pasted in again; most of the byte allowance left unused.</span>
+            <span class="ba-cell ba-after"><i>after</i>Misspellings, Spanish and English variants and use-case terms, inside the byte limit and never duplicating the visible copy.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">How it was judged</span>
+            <span class="ba-cell ba-before"><i>before</i>By feel. Nobody could say which searches a listing actually covered.</span>
+            <span class="ba-cell ba-after"><i>after</i>A score view per product: top 20 terms, how many rank on page one, how many appear in the copy — reviewed before publishing.</span>
+          </div>
+        </div>
+
+        <p class="ba-quote">“Every listing approved against a number instead of a feeling.”</p>
+
+        <div class="ba-stats">
+          <div class="ba-stat"><b>10</b><span>child ASINs re-parented into one variation family</span></div>
+          <div class="ba-stat"><b>95</b><span>search terms every title and bullet is scored on</span></div>
+          <div class="ba-stat"><b>20+</b><span>listings signed off on a measured score</span></div>
+        </div>
+        <p class="ba-note">Anonymized client work. Brand, products and client name withheld under NDA; the figures are the ones tracked in the workflow, not a third-party benchmark.</p>
+      </article>
+
+      <!-- B · EXCEL / PYTHON -->
+      <article class="ba reveal">
+        <p class="ba-k"><span>B</span>Excel &amp; Python operations · FBA margin automation</p>
+        <h3>A margin model built on a guessed fee, and a workbook rebuilt by hand every Monday.</h3>
+        <p class="ba-meta">Consumer electronics · Amazon US &amp; EU · ~40 retail accounts · ERP, 3PL, Seller &amp; Vendor Central</p>
+
+        <div class="ba-table">
+          <div class="ba-row">
+            <span class="ba-area">Fee basis</span>
+            <span class="ba-cell ba-before"><i>before</i>One flat 15% referral and a single guessed FBA fee, re-typed by hand whenever a product changed size tier.</span>
+            <span class="ba-cell ba-after"><i>after</i>Referral, fulfilment, storage and inbound fees pulled per ASIN from Amazon's Revenue Calculator at the real size and weight.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Margin view</span>
+            <span class="ba-cell ba-before"><i>before</i>One margin number at list price; promo profit estimated by subtracting a percentage and hoping.</span>
+            <span class="ba-cell ba-after"><i>after</i>Profit and margin at regular price and at a set promo discount for every SKU, with the fee breakdown printed beside it.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Price floor</span>
+            <span class="ba-cell ba-before"><i>before</i>Discounts approved on round numbers; the unprofitable ones were found after the promotion had already run.</span>
+            <span class="ba-cell ba-after"><i>after</i>Floor price solved backwards, so a 30%-off promo still clears the target profit before anyone approves it.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Coverage</span>
+            <span class="ba-cell ba-before"><i>before</i>Coverage spread across three sheets and a 3PL portal; which number was right depended on who you asked.</span>
+            <span class="ba-cell ba-after"><i>after</i>One view: coverage weeks per SKU for US and EU, inbound units, active vendor count, end-of-life flags.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Restock</span>
+            <span class="ba-cell ba-before"><i>before</i>Reorder calls from a percentage somebody eyeballed at the Monday meeting.</span>
+            <span class="ba-cell ba-after"><i>after</i>An alert when coverage weeks drop under that SKU's lead time plus safety stock — before the stockout, not after it.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">Weekly rebuild</span>
+            <span class="ba-cell ba-before"><i>before</i>Every Monday: exports downloaded, tabs re-pasted, formulas re-checked. Around three hours, one person, one chance to break a reference.</span>
+            <span class="ba-cell ba-after"><i>after</i>A Python and openpyxl pipeline rebuilds the same layout overnight into the same shared Sheet — and reports its own failures.</span>
+          </div>
+          <div class="ba-row">
+            <span class="ba-area">P&amp;L visibility</span>
+            <span class="ba-cell ba-before"><i>before</i>Brand-level P&amp;L, monthly, after the close — ad spend and returns applied at the very end.</span>
+            <span class="ba-cell ba-after"><i>after</i>SKU-level P&amp;L with ad spend and returns applied, refreshed by the same nightly job.</span>
+          </div>
+        </div>
+
+        <p class="ba-quote">“The workbook is finished before anyone opens it.”</p>
+
+        <div class="ba-stats">
+          <div class="ba-stat"><b>3 hrs</b><span>weekly rebuild → zero minutes of copy-paste</span></div>
+          <div class="ba-stat"><b>30%</b><span>off promo still clearing target profit at the solved floor</span></div>
+          <div class="ba-stat"><b>~40</b><span>retail accounts rebuilt by the same nightly job</span></div>
+        </div>
+        <p class="ba-note">Anonymized client work. Brand, products and client name withheld under NDA; the figures are the ones tracked in the workflow, not a third-party benchmark.</p>
+      </article>
+
+    </div>
+  </section>
+
   <!-- SERVICES -->
   <section class="sec wrap" id="services" style="padding-top:0">
     <div class="sec-head reveal">
-      <p class="sec-label"><span>02</span>What I take on</p>
+      <p class="sec-label"><span>03</span>What I take on</p>
       <div>
         <h2>Five kinds of work, usually <em>already overdue</em>.</h2>
         <p class="sec-sub">The three pillars, itemised. Fixed scope, delivered as working files plus a short handover — and I can start from the report or listing you already use.</p>
@@ -733,7 +897,7 @@
   <section class="band sec" id="system">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-label"><span>03</span>How it is wired</p>
+        <p class="sec-label"><span>04</span>How it is wired</p>
         <div>
           <h2>The same pipeline, <em>eight times over</em>.</h2>
           <p class="sec-sub">Pull from the source, transform it the same way every time, check it before anyone sees it, then deliver it where the team already looks. The differences are in the middle — the rest is deliberately boring.</p>
@@ -942,7 +1106,7 @@
   <!-- APPROACH -->
   <section class="sec wrap" id="approach" style="padding-bottom:clamp(40px,5vw,64px)">
     <div class="sec-head reveal">
-      <p class="sec-label"><span>04</span>How I work</p>
+      <p class="sec-label"><span>05</span>How I work</p>
       <div>
         <h2>Your format stays. <em>The copying</em> doesn't.</h2>
       </div>
@@ -969,7 +1133,7 @@
   <!-- STACK -->
   <section class="sec wrap" id="stack" style="padding-top:clamp(40px,5vw,64px)">
     <div class="sec-head reveal">
-      <p class="sec-label"><span>05</span>Toolkit</p>
+      <p class="sec-label"><span>06</span>Toolkit</p>
       <div>
         <h2>Boring tools, <em>used properly</em>.</h2>
         <p class="sec-sub">The stack is deliberately small. What changes between projects is the source system and the shape of the output.</p>
@@ -1006,7 +1170,7 @@
 
   <!-- CONTACT -->
   <section class="contact wrap" id="contact">
-    <p class="kicker">06 — Contact</p>
+    <p class="kicker">07 — Contact</p>
     <h2>Have a report that <em>eats your week?</em></h2>
     <div class="contact-grid">
       <div>
@@ -1106,6 +1270,12 @@
         outputs:["Comparison sheet","SEO score view","Approved copy"]
       },
       result:"Every listing approved against a number instead of a feeling — and copy that still reads like the brand, not a keyword list.",
+      ba:[
+        ["Variation family","Ten child ASINs as loose standalone listings, no parent — reviews, rank and traffic split ten ways.","One parent, ten children: one review pool, one rank target, size or model in every child title."],
+        ["Title &amp; bullets","Written by feel; benefit buried; no idea which searches the copy covered.","Primary term in the first 80 characters, one theme per bullet, A/B/C variants scored on live search volume."],
+        ["Main image &amp; A+ modules","Cropped differently on each child; three generic modules borrowed from another product line.","Same frame across the family, slots 2–4 prove fit and contents; six-module A+ built from category best sellers."],
+        ["Judgment","By feel, argued in a meeting.","A score view per product before anything publishes: top 20 terms, page-one coverage, terms present in the copy."]
+      ],
       stack:["Helium10","Excel","Python","Streamlit","Seller Central"]
     },
     {
@@ -1179,6 +1349,12 @@
         outputs:["Margin calculator","Coverage dashboard","Stock-out alerts"]
       },
       result:"Price changes decided on real fees instead of a guess — and a floor price that never sells at a loss.",
+      ba:[
+        ["Fee basis","Flat 15% referral plus one guessed FBA fee, re-typed by hand at every size-tier change.","Referral, fulfilment, storage and inbound fees per ASIN from the Revenue Calculator at real size and weight."],
+        ["Margin &amp; floor price","Margin at list price only; discounts judged on round numbers.","Margin at regular and promo price per SKU, floor price solved so 30% off still clears the target profit."],
+        ["Coverage &amp; restock","Coverage across three sheets and a 3PL portal; reorder calls eyeballed weekly.","Coverage weeks per SKU in one view; alerts fire under lead time plus safety stock."],
+        ["Weekly rebuild","Exports re-pasted by hand every Monday — about three hours, one owner.","Nightly Python and openpyxl rebuild into the same shared Sheet; failed runs report themselves."]
+      ],
       stack:["Excel","Python","Revenue Calculator","Vendor Central"]
     },
     {
@@ -1270,6 +1446,8 @@
 
   function render(i){
     const c = CASES[i];
+    let sn = 0;
+    const num = () => String(++sn).padStart(2,"0");
     current = i;
     dIdx.textContent = "Case " + c.n;
     dCat.textContent = "/ " + c.cat;
@@ -1279,15 +1457,23 @@
     const proc = c.flow.process.map(s=>'<li>'+s+'</li>').join("");
     const out = c.flow.outputs.map(s=>'<li>'+s+'</li>').join("");
     const stack = c.stack.map(s=>'<span>'+s+'</span>').join("");
+    const ba = c.ba
+      ? '<div class="dsec"><p class="k"><span>{N}</span>Before / after</p><div class="ba-table">' +
+          c.ba.map(r => '<div class="ba-row"><span class="ba-area">'+r[0]+'</span>' +
+            '<span class="ba-cell ba-before"><i>before</i>'+r[1]+'</span>' +
+            '<span class="ba-cell ba-after"><i>after</i>'+r[2]+'</span></div>').join("") +
+        '</div></div>'
+      : "";
     const prev = i > 0 ? CASES[i-1] : null;
     const next = i < CASES.length-1 ? CASES[i+1] : null;
 
     body.innerHTML =
       '<h2 id="d-title">'+c.title+'</h2>' +
       '<div class="dmeta">'+meta+'</div>' +
-      '<div class="dsec"><p class="k"><span>01</span>Context</p><p class="dlead">'+c.context+'</p></div>' +
-      '<div class="dsec"><p class="k"><span>02</span>What I built</p><ul class="built">'+built+'</ul></div>' +
-      '<div class="dsec"><p class="k"><span>03</span>How it runs</p><div class="flow">' +
+      '<div class="dsec"><p class="k"><span>'+num()+'</span>Context</p><p class="dlead">'+c.context+'</p></div>' +
+      '<div class="dsec"><p class="k"><span>'+num()+'</span>What I built</p><ul class="built">'+built+'</ul></div>' +
+      (ba ? ba.replace("{N}", num()) : "") +
+      '<div class="dsec"><p class="k"><span>'+num()+'</span>How it runs</p><div class="flow">' +
         '<div class="fcol"><p class="fl">Inputs</p><ul>'+src+'</ul></div>' +
         '<div class="farrow" aria-hidden="true">'+arrow+'</div>' +
         '<div class="fcol mid"><p class="fl">Process</p><ul>'+proc+'</ul></div>' +
@@ -1295,7 +1481,7 @@
         '<div class="fcol"><p class="fl">Delivered</p><ul>'+out+'</ul></div>' +
       '</div></div>' +
       '<div class="dresult"><p class="k">Result</p><p>'+c.result+'</p></div>' +
-      '<div class="dsec"><p class="k"><span>04</span>Stack</p><div class="dstack">'+stack+'</div></div>' +
+      '<div class="dsec"><p class="k"><span>'+num()+'</span>Stack</p><div class="dstack">'+stack+'</div></div>' +
       '<nav class="dnav" aria-label="Other case studies">' +
         (prev ? '<button type="button" data-go="'+(i-1)+'"><span class="k">← Previous · '+prev.n+'</span><span class="t">'+prev.title+'</span></button>' : '<button type="button" disabled><span class="k">← Previous</span><span class="t">Start of work</span></button>') +
         (next ? '<button type="button" class="next" data-go="'+(i+1)+'"><span class="k">Next · '+next.n+' →</span><span class="t">'+next.title+'</span></button>' : '<button type="button" class="next" disabled><span class="k">Next →</span><span class="t">End of work</span></button>') +
@@ -1377,7 +1563,7 @@
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
 
-  const sections = ["work","services","system","stack"].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ["work","proof","services","system","stack"].map(id => document.getElementById(id)).filter(Boolean);
   const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
   const so = new IntersectionObserver((entries) => {
     entries.forEach(en => {
